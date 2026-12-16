@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Décima Interactive — Independent Video Game Studio</title>
+  <meta name="description" content="Décima Interactive is an independent video game studio based in Corozal, Puerto Rico, crafting original interactive worlds." />
+
+  <!-- Google Fonts: Editorial Serif, Clean UI Sans, Technical Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — MATTE OBSIDIAN & ANTIQUE GOLD
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0B0A09;
+      --bg-surface: #12100E;
+      --text-primary: #F0ECE4;
+      --text-secondary: #8E877D;
+      --accent-gold: #C89F5E;
+      --hairline: rgba(240, 236, 228, 0.09);
+      --hairline-gold: rgba(200, 159, 94, 0.34);
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: rgba(200, 159, 94, 0.28);
+      color: var(--text-primary);
+    }
+
+    /* Subtle Film-Grain Texture Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(240, 236, 228, 0.7) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* ==========================================================================
+       MINIMALIST UNDERLINE LINK INTERACTION
+       ========================================================================== */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent-gold);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-underline:hover::after,
+    .link-underline:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATION
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       FUSED DÉCIMA DECIPHERING TITLE & CADENCE BAR
+       ========================================================================== */
+    .decipher-char {
+      display: inline-block;
+      text-align: center;
+      transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: color, opacity;
+    }
+    .decipher-char.is-cycling {
+      color: var(--accent-gold);
+      opacity: 0.62;
+    }
+    .decipher-char.is-resolved {
+      color: var(--text-primary);
+      opacity: 1;
+    }
+
+    .cadence-letter {
+      display: inline-block;
+      transition: color 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+      color: var(--text-secondary);
+      opacity: 0.38;
+    }
+    .cadence-letter.is-active {
+      color: var(--accent-gold);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+    .cadence-letter.is-past {
+      color: var(--accent-gold);
+      opacity: 0.55;
+    }
+
+    .replay-trigger {
+      cursor: pointer;
+    }
+    .replay-trigger:hover .replay-hint,
+    .replay-trigger:focus-visible .replay-hint {
+      opacity: 0.75;
+    }
+
+    /* ==========================================================================
+       MODERN MINIMALIST ELEVATED CARD SURFACES
+       ========================================================================== */
+    .modern-card {
+      background: linear-gradient(180deg, rgba(22, 19, 17, 0.92) 0%, rgba(15, 13, 12, 0.96) 100%);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .modern-card-interactive:hover {
+      border-color: var(--hairline-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(200, 159, 94, 0.08);
+    }
+
+    /* ==========================================================================
+       SUBTLE GAME STUDIO STATUS PULSE & VIEWPORT FRAMING
+       ========================================================================== */
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .status-dot {
+      animation: subtlePulse 2.8s ease-in-out infinite;
+    }
+
+    .game-banner-trigger .banner-svg {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .game-banner-trigger:hover .banner-svg,
+    .game-banner-trigger:focus-visible .banner-svg {
+      transform: scale(1.03);
+    }
+
+    /* Respect Reduced Motion Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .link-underline::after,
+      .decipher-char,
+      .cadence-letter,
+      .modern-card,
+      .game-banner-trigger .banner-svg {
+        transition: none;
+      }
+      .modern-card-interactive:hover {
+        transform: none;
+      }
+      .status-dot {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-[#F0ECE4] bg-[#0B0A09] selection:bg-[#C89F5E]/30">
+
+  <!-- ========================================================================
+       1. MINIMAL FIXED HEADER
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-30 bg-[#0B0A09]/80 backdrop-blur-md border-b border-[var(--hairline)]">
+    <nav class="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+      <!-- Studio Wordmark + 10-Tick Emblem -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <svg class="w-8 h-4 text-[#C89F5E] transition-opacity duration-300 group-hover:opacity-100 opacity-85" viewBox="0 0 40 16" fill="none" aria-hidden="true">
+          <line x1="2" y1="4" x2="2" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+          <line x1="6" y1="2" x2="6" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/>
+          <line x1="10" y1="2" x2="10" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/>
+          <line x1="14" y1="4" x2="14" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+          <line x1="20" y1="1" x2="20" y2="15" stroke="currentColor" stroke-width="1.2" stroke-opacity="1"/>
+          <line x1="24" y1="4" x2="24" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
+          <line x1="28" y1="4" x2="28" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
+          <line x1="32" y1="2" x2="32" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.8"/>
+          <line x1="36" y1="2" x2="36" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.8"/>
+          <line x1="39" y1="5" x2="39" y2="11" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+        </svg>
+        <span class="font-mono text-[11px] tracking-[0.26em] uppercase text-[#F0ECE4] group-hover:text-[#C89F5E] transition-colors">
+          Décima
+        </span>
+      </a>
+
+      <!-- Minimal Navigation Links -->
+      <div class="flex items-center gap-6 sm:gap-8 font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E877D]">
+        <a href="#games" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Games</a>
+        <a href="#studio" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Studio</a>
+        <a href="#contact" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ======================================================================
+         2. FULL-BLEED HERO WITH 10-STRING HARMONIC CANVAS & DECIPHERING TITLE
+         ====================================================================== -->
+    <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 pt-20 pb-16 overflow-hidden">
+      <!-- Interactive 10-String Harmonic Canvas -->
+      <canvas id="strings-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Subtle Radial Vignette for Editorial Contrast -->
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#0B0A09_88%)]" aria-hidden="true"></div>
+
+      <!-- Centered Hero Content -->
+      <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+        <!-- Studio Location & Discipline Eyebrow -->
+        <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#8E877D] mb-8 sm:mb-10">
+          Independent Video Game Studio &mdash; Puerto Rico
+        </p>
+
+        <!-- Clickable Fused Deciphering Title & Décima Cadence Bar -->
+        <div id="decipher-replay-trigger" role="button" tabindex="0"
+          aria-label="Décima Interactive. Click to replay the décima deciphering sequence."
+          class="replay-trigger group focus:outline-none">
+          <h1 class="font-serif font-light tracking-[0.14em] uppercase leading-[1.04] select-none">
+            <span id="decipher-line-1" class="block text-5xl sm:text-7xl md:text-8xl text-[#F0ECE4]">DÉCIMA</span>
+            <span id="decipher-line-2" class="block text-2xl sm:text-4xl md:text-5xl tracking-[0.3em] text-[#F0ECE4] mt-2 sm:mt-3">INTERACTIVE</span>
+          </h1>
+
+          <!-- Synchronized 10-Beat Décima Sequence Bar (A B B A A C C D D C) -->
+          <div id="cadence-bar" class="mt-8 sm:mt-10 flex items-center justify-center gap-2.5 sm:gap-3.5 font-mono text-[11px] sm:text-xs tracking-[0.22em]" aria-hidden="true">
+            <span class="cadence-letter" data-beat="0">A</span>
+            <span class="cadence-letter" data-beat="1">B</span>
+            <span class="cadence-letter" data-beat="2">B</span>
+            <span class="cadence-letter" data-beat="3">A</span>
+            <span class="cadence-letter" data-beat="4">A</span>
+            <span class="text-[#8E877D]/25 mx-0.5">&middot;</span>
+            <span class="cadence-letter" data-beat="5">C</span>
+            <span class="cadence-letter" data-beat="6">C</span>
+            <span class="cadence-letter" data-beat="7">D</span>
+            <span class="cadence-letter" data-beat="8">D</span>
+            <span class="cadence-letter" data-beat="9">C</span>
+          </div>
+
+          <!-- Whisper-Quiet Replay Hint -->
+          <p class="replay-hint font-mono text-[9px] tracking-[0.24em] uppercase text-[#8E877D] opacity-0 transition-opacity duration-300 mt-3">
+            Click to replay cadence
+          </p>
+        </div>
+
+        <!-- Quiet Pulsing Production Status Indicator -->
+        <a href="#games"
+          class="mt-10 sm:mt-12 inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[var(--hairline)] bg-[#12100E]/75 hover:border-[var(--hairline-gold)] transition-colors">
+          <span class="status-dot w-1.5 h-1.5 rounded-full bg-[#C89F5E]" aria-hidden="true"></span>
+          <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/85">
+            Now in Production &middot; Project 01
+          </span>
+        </a>
+      </div>
+
+      <!-- Subtle Bottom Scroll Cue -->
+      <a href="#games"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 font-mono text-[10px] tracking-[0.24em] uppercase text-[#8E877D] hover:text-[#C89F5E] transition-colors py-2 px-3">
+        Explore Games &#8595;
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         3. FEATURED GAME SECTION (#games)
+         ====================================================================== -->
+    <section id="games" class="max-w-5xl mx-auto px-6 sm:px-10 py-28 sm:py-40 border-t border-[var(--hairline)]">
+      <!-- Section Index -->
+      <div class="reveal mb-14">
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
+          <span class="text-[#C89F5E]">01</span> / Games
+        </p>
+      </div>
+
+      <!-- Modern Featured Game Showcase Card -->
+      <article class="reveal modern-card rounded-2xl p-4 sm:p-6 md:p-8">
+        <!-- Wide Interactive Game Viewport Banner (Click to Open Teaser) -->
+        <div id="banner-teaser-trigger" role="button" tabindex="0"
+          aria-label="Open Project 01 Teaser"
+          class="game-banner-trigger group relative w-full aspect-[21/9] min-h-[220px] bg-[#0E0C0A] border border-[var(--hairline)] rounded-xl overflow-hidden mb-8 sm:mb-10 cursor-pointer focus:outline-none focus:border-[#C89F5E]/60">
+          <!-- Atmospheric Game World Concept Frame (Pure SVG) -->
+          <svg class="banner-svg w-full h-full object-cover" viewBox="0 0 1200 514" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="1200" height="514" fill="#100E0C"/>
+            <!-- Soft Ambient Glow -->
+            <radialGradient id="ambientLight" cx="68%" cy="18%" r="65%">
+              <stop offset="0%" stop-color="#C89F5E" stop-opacity="0.18"/>
+              <stop offset="55%" stop-color="#12100E" stop-opacity="0.05"/>
+              <stop offset="100%" stop-color="#0B0A09" stop-opacity="0"/>
+            </radialGradient>
+            <rect width="1200" height="514" fill="url(#ambientLight)"/>
+
+            <!-- Quiet Diagonal Shaft of Warm Light -->
+            <linearGradient id="lightShaft" x1="780" y1="0" x2="480" y2="514" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C89F5E" stop-opacity="0.2"/>
+              <stop offset="65%" stop-color="#F0ECE4" stop-opacity="0.035"/>
+              <stop offset="100%" stop-color="#0B0A09" stop-opacity="0"/>
+            </linearGradient>
+            <polygon points="710,0 910,0 590,514 370,514" fill="url(#lightShaft)"/>
+
+            <!-- Subtle Perspective Terrain / Floor Grid -->
+            <line x1="0" y1="382" x2="1200" y2="382" stroke="#F0ECE4" stroke-opacity="0.08" stroke-width="1"/>
+            <line x1="600" y1="382" x2="210" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="600" y1="382" x2="990" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
+            <line x1="600" y1="382" x2="440" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
+            <line x1="600" y1="382" x2="760" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
+
+            <!-- Monolith Threshold & Lone Distant Silhouette -->
+            <rect x="528" y="106" width="144" height="276" fill="#0B0A09" fill-opacity="0.82" stroke="#F0ECE4" stroke-opacity="0.11" stroke-width="1"/>
+            <line x1="600" y1="106" x2="600" y2="382" stroke="#C89F5E" stroke-opacity="0.28" stroke-width="1"/>
+            <circle cx="600" cy="204" r="2.5" fill="#C89F5E" fill-opacity="0.8"/>
+            <!-- Minimalist Scale Figure at Threshold -->
+            <ellipse cx="600" cy="382" rx="18" ry="3" fill="#C89F5E" fill-opacity="0.16"/>
+            <rect x="597.5" y="348" width="5" height="32" rx="2.5" fill="#F0ECE4" fill-opacity="0.65"/>
+            <circle cx="600" cy="342" r="2.8" fill="#F0ECE4" fill-opacity="0.7"/>
+          </svg>
+
+          <!-- Minimalist Engine Viewport Corner Reticles -->
+          <span class="pointer-events-none absolute top-3.5 left-3.5 w-3 h-3 border-t border-l border-[#C89F5E]/45" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute top-3.5 right-3.5 w-3 h-3 border-t border-r border-[#C89F5E]/45" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute bottom-3.5 left-3.5 w-3 h-3 border-b border-l border-[#C89F5E]/45" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute bottom-3.5 right-3.5 w-3 h-3 border-b border-r border-[#C89F5E]/45" aria-hidden="true"></span>
+
+          <!-- Subtle Viewport Telemetry & Play Cue -->
+          <div class="pointer-events-none absolute top-4 left-6 font-mono text-[9px] tracking-[0.22em] uppercase text-[#8E877D]/80">
+            PRJ_01 // PRE-ALPHA
+          </div>
+          <div class="pointer-events-none absolute bottom-4 right-6 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/75 group-hover:text-[#C89F5E] transition-colors">
+            <span>Preview Teaser</span>
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-[#F0ECE4]/25 group-hover:border-[#C89F5E]/70 transition-colors text-[8px] pl-0.5">&#9654;</span>
+          </div>
+        </div>
+
+        <!-- Project Header & Metadata -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start px-1 sm:px-2">
+          <div class="md:col-span-5">
+            <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#C89F5E] mb-3">
+              In Development &middot; Original IP
+            </p>
+            <h2 class="font-serif font-light text-3xl sm:text-4xl text-[#F0ECE4] leading-snug">
+              Project 01 &mdash; Unannounced Title
+            </h2>
+          </div>
+
+          <div class="md:col-span-7">
+            <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.8] mb-7">
+              Our debut interactive title, currently in active development. An original world built around atmosphere, tactile systems, and player discovery.
+            </p>
+
+            <!-- Crisp Game Spec Mini-Cards -->
+            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 font-mono">
+              <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
+                <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Platforms</dt>
+                <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">PC &amp; Consoles</dd>
+              </div>
+              <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
+                <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Stage</dt>
+                <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">Pre-Production</dd>
+              </div>
+              <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
+                <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Release</dt>
+                <dd class="text-[11px] tracking-[0.12em] uppercase text-[#C89F5E]">TBA</dd>
+              </div>
+            </dl>
+
+            <!-- Minimalist Underlined Action Links -->
+            <div class="flex flex-wrap items-center gap-8">
+              <button id="open-teaser-btn" type="button"
+                class="link-underline font-mono text-[11px] tracking-[0.2em] uppercase text-[#F0ECE4] hover:text-[#C89F5E] transition-colors py-1 focus:outline-none">
+                Watch Teaser &#8599;
+              </button>
+              <a href="#contact"
+                class="link-underline font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E877D] hover:text-[#F0ECE4] transition-colors py-1 focus:outline-none">
+                Follow Development &#8595;
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         4. STUDIO & HERITAGE SECTION (#studio)
+         ====================================================================== -->
+    <section id="studio" class="max-w-5xl mx-auto px-6 sm:px-10 py-28 sm:py-40 border-t border-[var(--hairline)]">
+      <!-- Section Index -->
+      <div class="reveal mb-14">
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
+          <span class="text-[#C89F5E]">02</span> / Studio
+        </p>
+      </div>
+
+      <!-- Asymmetric Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+        <!-- Left Column: Genre-Agnostic Studio Philosophy -->
+        <div class="reveal md:col-span-7">
+          <h2 class="font-serif font-light text-3xl sm:text-5xl text-[#F0ECE4] leading-[1.2] mb-7">
+            Independent games, unbound by genre or convention.
+          </h2>
+          <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.9] mb-5">
+            Décima Interactive is an independent game studio founded in Puerto Rico. We design original interactive experiences driven by deliberate mechanics, evocative worlds, and focused craftsmanship&mdash;exploring whatever genre or mood best serves the idea.
+          </p>
+          <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.9]">
+            Whether quiet and atmospheric or fast and kinetic, every project is built from the ground up to leave a lasting impression long after the credits roll.
+          </p>
+        </div>
+
+        <!-- Right Column: On the Name Card + 10-Tick Geometric Mark -->
+        <div class="reveal md:col-span-5 modern-card rounded-2xl p-7 sm:p-8">
+          <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#C89F5E] mb-4">
+            On the Name
+          </p>
+          <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.85] mb-8">
+            Our name pays homage to the Puerto Rican <em class="font-serif italic text-[#F0ECE4] text-lg">décima</em>&mdash;a ten-line poetic tradition of structure and improvisation. It serves as our cultural root rather than a creative boundary.
+          </p>
+
+          <!-- Subtle 10-Tick Geometric Mark & Corozal Coordinates -->
+          <div class="pt-6 border-t border-[var(--hairline)] flex items-center gap-4">
+            <svg class="w-16 h-7 text-[#C89F5E] shrink-0" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+              <line x1="2" y1="6" x2="2" y2="22" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
+              <line x1="8" y1="3" x2="8" y2="25" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+              <line x1="14" y1="3" x2="14" y2="25" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>
+              <line x1="20" y1="6" x2="20" y2="22" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
+              <line x1="32" y1="2" x2="32" y2="26" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.95"/>
+              <line x1="38" y1="6" x2="38" y2="22" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+              <line x1="44" y1="6" x2="44" y2="22" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+              <line x1="50" y1="3" x2="50" y2="25" stroke="currentColor" stroke-width="1" stroke-opacity="0.8"/>
+              <line x1="56" y1="3" x2="56" y2="25" stroke="currentColor" stroke-width="1" stroke-opacity="0.8"/>
+              <line x1="62" y1="7" x2="62" y2="21" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#F0ECE4]/85">
+                18.3411&deg; N, 66.3168&deg; W
+              </span>
+              <span class="font-mono text-[9px] tracking-[0.2em] uppercase text-[#8E877D] mt-0.5">
+                Corozal, Puerto Rico
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modern 3-Card Game Development Disciplines Grid -->
+      <div class="reveal mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="modern-card modern-card-interactive rounded-xl p-6 sm:p-7">
+          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
+            01 / Gameplay &amp; Systems
+          </p>
+          <p class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
+            Deliberate, responsive mechanics engineered to reward curiosity and player agency.
+          </p>
+        </div>
+        <div class="modern-card modern-card-interactive rounded-xl p-6 sm:p-7">
+          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
+            02 / Worlds &amp; Atmosphere
+          </p>
+          <p class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
+            Distinct visual direction and environmental storytelling tailored to each game&rsquo;s tone.
+          </p>
+        </div>
+        <div class="modern-card modern-card-interactive rounded-xl p-6 sm:p-7">
+          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
+            03 / Sound &amp; Cadence
+          </p>
+          <p class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
+            Rhythmic pacing and evocative audio design that anchor every moment of play.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CONTACT & PRESENCE SECTION (#contact)
+         ====================================================================== -->
+    <section id="contact" class="max-w-5xl mx-auto px-6 sm:px-10 py-28 sm:py-40 border-t border-[var(--hairline)]">
+      <!-- Section Index -->
+      <div class="reveal mb-14">
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
+          <span class="text-[#C89F5E]">03</span> / Contact
+        </p>
+      </div>
+
+      <!-- Modern Contact Card: Large Clean Serif Email + Inline Copy Confirmation -->
+      <div class="reveal modern-card rounded-2xl p-7 sm:p-10 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-6">
+          <button id="copy-email-btn" type="button" title="Click to copy email address"
+            class="text-left font-serif font-light text-3xl sm:text-5xl md:text-6xl text-[#F0ECE4] hover:text-[#C89F5E] transition-colors break-all focus:outline-none">
+            <span id="studio-email">contact@decimainteractive.com</span>
+          </button>
+
+          <span id="copy-status" role="status" aria-live="polite"
+            class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#C89F5E] opacity-0 transition-opacity duration-300 shrink-0">
+            Copied
+          </span>
+        </div>
+
+        <p class="font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D] mt-4">
+          Publishing, press &amp; general inquiries &mdash; click address to copy
+        </p>
+      </div>
+
+      <!-- Modern Grid of Storefront & Social Link Cards (Replace hrefs with your profiles) -->
+      <div class="reveal grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D]">
+        <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>Steam</span><span>&#8599;</span></a>
+        <a href="https://itch.io/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>itch.io</span><span>&#8599;</span></a>
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>YouTube</span><span>&#8599;</span></a>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>X</span><span>&#8599;</span></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>Instagram</span><span>&#8599;</span></a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>TikTok</span><span>&#8599;</span></a>
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>Discord</span><span>&#8599;</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       6. MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="max-w-5xl mx-auto px-6 sm:px-10 py-10 border-t border-[var(--hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E877D]">
+    <p>&copy; 2026 Décima Interactive &mdash; Corozal, Puerto Rico</p>
+    <a href="#hero" class="hover:text-[#C89F5E] transition-colors">Back to Top &#8593;</a>
+  </footer>
+
+  <!-- ========================================================================
+       DISTRACTION-FREE TEASER MODAL (Ready for YouTube Iframe Embed)
+       ======================================================================== -->
+  <div id="teaser-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-[#0B0A09]/92 backdrop-blur-md">
+    <div class="w-full max-w-3xl bg-[#12100E] border border-[var(--hairline)] rounded-2xl overflow-hidden shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[var(--hairline)]">
+        <p id="modal-title" class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#C89F5E]">
+          Project 01 &mdash; Teaser Preview
+        </p>
+        <button id="close-teaser-btn" type="button" aria-label="Close teaser modal"
+          class="font-mono text-xs tracking-[0.18em] uppercase text-[#8E877D] hover:text-[#F0ECE4] transition-colors px-2 py-1 focus:outline-none">
+          Close &times;
+        </button>
+      </div>
+
+      <!-- 16:9 Media Container (Swap this inner div with your YouTube iframe when ready) -->
+      <div class="aspect-video w-full bg-[#0B0A09] flex flex-col items-center justify-center px-8 text-center relative">
+        <span class="pointer-events-none absolute top-4 left-4 w-3 h-3 border-t border-l border-[#C89F5E]/40" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute top-4 right-4 w-3 h-3 border-t border-r border-[#C89F5E]/40" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-4 left-4 w-3 h-3 border-b border-l border-[#C89F5E]/40" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-4 right-4 w-3 h-3 border-b border-r border-[#C89F5E]/40" aria-hidden="true"></span>
+
+        <p class="font-mono text-[10px] tracking-[0.26em] uppercase text-[#C89F5E] mb-3">
+          In Production
+        </p>
+        <p class="font-serif font-light text-2xl sm:text-3xl text-[#F0ECE4] mb-3">
+          Reveal Trailer Coming Soon
+        </p>
+        <p class="font-sans font-light text-xs sm:text-sm text-[#8E877D] max-w-md leading-relaxed">
+          Footage from Project 01 is currently under wraps. Follow our channels for the first gameplay look and development updates.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE SCRIPTS: SCROLL REVEAL, MODAL, EMAIL COPY, 10-STRING CANVAS,
+       & FUSED DÉCIMA DECIPHERING SEQUENCE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ----------------------------------------------------------------------
+         1. SCROLL REVEAL OBSERVER
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      }
+
+      /* ----------------------------------------------------------------------
+         2. TEASER MODAL CONTROLS
+         ---------------------------------------------------------------------- */
+      const teaserModal = document.getElementById('teaser-modal');
+      const openTeaserBtn = document.getElementById('open-teaser-btn');
+      const bannerTeaserTrigger = document.getElementById('banner-teaser-trigger');
+      const closeTeaserBtn = document.getElementById('close-teaser-btn');
+
+      function openModal() {
+        if (!teaserModal) return;
+        teaserModal.classList.remove('hidden');
+        teaserModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (closeTeaserBtn) closeTeaserBtn.focus();
+      }
+
+      function closeModal() {
+        if (!teaserModal) return;
+        teaserModal.classList.add('hidden');
+        teaserModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      if (openTeaserBtn) openTeaserBtn.addEventListener('click', openModal);
+      if (bannerTeaserTrigger) {
+        bannerTeaserTrigger.addEventListener('click', openModal);
+        bannerTeaserTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal();
+          }
+        });
+      }
+      if (closeTeaserBtn) closeTeaserBtn.addEventListener('click', closeModal);
+      if (teaserModal) {
+        teaserModal.addEventListener('click', (e) => {
+          if (e.target === teaserModal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && teaserModal && !teaserModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         3. ONE-CLICK EMAIL COPY (iFrame-Safe execCommand Fallback)
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const studioEmailEl = document.getElementById('studio-email');
+      const copyStatusEl = document.getElementById('copy-status');
+      let copyTimer = null;
+
+      function showCopyFeedback() {
+        if (!copyStatusEl) return;
+        copyStatusEl.classList.remove('opacity-0');
+        copyStatusEl.classList.add('opacity-100');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyStatusEl.classList.remove('opacity-100');
+          copyStatusEl.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      if (copyEmailBtn && studioEmailEl) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = studioEmailEl.textContent.trim();
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showCopyFeedback();
+          } catch (err) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(showCopyFeedback).catch(() => {});
+            }
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. INTERACTIVE 10-STRING HARMONIC CANVAS
+         Evokes the 10 lines of a décima & 10 strings of the Puerto Rican cuatro.
+         ---------------------------------------------------------------------- */
+      const heroSection = document.getElementById('hero');
+      const canvas = document.getElementById('strings-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const STRING_COUNT = 10;
+      const strings = [];
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+      let lastPointerX = null;
+
+      function initStrings() {
+        if (!canvas || !heroSection) return;
+        const rect = heroSection.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = rect.width;
+        canvasHeight = rect.height;
+        canvas.width = Math.floor(canvasWidth * dpr);
+        canvas.height = Math.floor(canvasHeight * dpr);
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const horizontalMargin = Math.max(canvasWidth * 0.1, 28);
+        const usableWidth = Math.max(canvasWidth - horizontalMargin * 2, 100);
+        const step = usableWidth / (STRING_COUNT - 1);
+
+        if (strings.length === 0) {
+          for (let i = 0; i < STRING_COUNT; i++) {
+            strings.push({
+              x: horizontalMargin + i * step,
+              amplitude: 0,
+              velocity: 0,
+              phase: 0,
+              glow: 0,
+              pluckY: canvasHeight * 0.5,
+            });
+          }
+        } else {
+          for (let i = 0; i < STRING_COUNT; i++) {
+            strings[i].x = horizontalMargin + i * step;
+          }
+        }
+      }
+
+      /**
+       * Programmatically plucks a string (0-9) with damped harmonic oscillation.
+       */
+      function pluckString(index, impulse, yPos) {
+        if (prefersReducedMotion || index < 0 || index >= strings.length) return;
+        const s = strings[index];
+        s.velocity += impulse;
+        s.glow = Math.min(1, s.glow + 0.9);
+        s.pluckY = typeof yPos === 'number' ? yPos : canvasHeight * 0.5;
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (prefersReducedMotion || !heroSection || strings.length === 0) return;
+        const rect = heroSection.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        if (lastPointerX !== null) {
+          const direction = x >= lastPointerX ? 1 : -1;
+          for (let i = 0; i < strings.length; i++) {
+            const sx = strings[i].x;
+            const crossed = (lastPointerX < sx && x >= sx) || (lastPointerX > sx && x <= sx);
+            if (crossed) {
+              pluckString(i, direction * 4.2, y);
+            }
+          }
+        }
+        lastPointerX = x;
+      }
+
+      if (heroSection) {
+        heroSection.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
+        heroSection.addEventListener('mouseleave', () => { lastPointerX = null; });
+        heroSection.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        heroSection.addEventListener('touchend', () => { lastPointerX = null; });
+      }
+
+      function drawStrings() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        for (let i = 0; i < strings.length; i++) {
+          const s = strings[i];
+
+          // Damped spring physics
+          const stiffness = 0.085;
+          const damping = 0.92;
+          const force = -stiffness * s.amplitude;
+          s.velocity = (s.velocity + force) * damping;
+          s.amplitude += s.velocity;
+          s.glow *= 0.965;
+
+          if (Math.abs(s.amplitude) < 0.01 && Math.abs(s.velocity) < 0.01) {
+            s.amplitude = 0;
+            s.velocity = 0;
+          }
+
+          const baseAlpha = 0.055;
+          const goldAlpha = s.glow * 0.36;
+
+          ctx.beginPath();
+          ctx.moveTo(s.x, 0);
+          ctx.quadraticCurveTo(s.x + s.amplitude * 2.2, s.pluckY, s.x, canvasHeight);
+
+          if (goldAlpha > 0.01) {
+            ctx.strokeStyle = `rgba(200, 159, 94, ${baseAlpha + goldAlpha})`;
+            ctx.lineWidth = 1 + s.glow * 0.6;
+          } else {
+            ctx.strokeStyle = `rgba(240, 236, 228, ${baseAlpha})`;
+            ctx.lineWidth = 1;
+          }
+          ctx.stroke();
+        }
+      }
+
+      function animateStrings() {
+        drawStrings();
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(animateStrings);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. FUSED DÉCIMA DECIPHERING SEQUENCE (A B B A A C C D D C)
+         Plays automatically on first open of the session; replayable anytime.
+         ---------------------------------------------------------------------- */
+      const DECIMA_SCHEME = ['A', 'B', 'B', 'A', 'A', 'C', 'C', 'D', 'D', 'C'];
+      const BEAT_DURATION_MS = 320;
+      const INITIAL_PAUSE_MS = 280;
+      const CYCLE_INTERVAL_MS = 75;
+      const SESSION_KEY = 'decima_intro_played';
+
+      const line1El = document.getElementById('decipher-line-1');
+      const line2El = document.getElementById('decipher-line-2');
+      const cadenceLetters = Array.from(document.querySelectorAll('#cadence-bar .cadence-letter'));
+      const replayTrigger = document.getElementById('decipher-replay-trigger');
+
+      const LINE1_TEXT = 'DÉCIMA';
+      const LINE2_TEXT = 'INTERACTIVE';
+
+      let charNodes = [];
+      let beatTimers = [];
+      let cycleIntervalId = null;
+      let isAnimating = false;
+
+      /**
+       * Splits both title lines into measured inline-block character spans
+       * so glyph cycling never causes horizontal layout jitter.
+       */
+      function buildCharSpans() {
+        if (!line1El || !line2El) return;
+        charNodes = [];
+
+        function populateLine(el, text) {
+          el.innerHTML = '';
+          const chars = Array.from(text);
+          chars.forEach((ch) => {
+            const span = document.createElement('span');
+            span.className = 'decipher-char is-resolved';
+            span.textContent = ch;
+            el.appendChild(span);
+            charNodes.push({
+              el: span,
+              target: ch,
+              resolved: true,
+              beat: 0,
+            });
+          });
+        }
+
+        populateLine(line1El, LINE1_TEXT);
+        populateLine(line2El, LINE2_TEXT);
+
+        // Assign each character to one of the 10 décima beats (0..9)
+        const total = charNodes.length;
+        charNodes.forEach((node, idx) => {
+          node.beat = Math.min(9, Math.floor((idx / total) * 10));
+        });
+
+        measureCharWidths();
+      }
+
+      function measureCharWidths() {
+        charNodes.forEach((node) => {
+          node.el.style.width = '';
+          node.el.textContent = node.target;
+        });
+        charNodes.forEach((node) => {
+          const w = node.el.getBoundingClientRect().width;
+          if (w > 0) {
+            node.el.style.width = `${w}px`;
+          }
+        });
+      }
+
+      function clearSequenceTimers() {
+        beatTimers.forEach((id) => clearTimeout(id));
+        beatTimers = [];
+        if (cycleIntervalId !== null) {
+          clearInterval(cycleIntervalId);
+          cycleIntervalId = null;
+        }
+      }
+
+      function setPreDecipherState() {
+        charNodes.forEach((node, idx) => {
+          node.resolved = false;
+          node.el.textContent = DECIMA_SCHEME[idx % DECIMA_SCHEME.length];
+          node.el.classList.remove('is-resolved');
+          node.el.classList.add('is-cycling');
+        });
+        cadenceLetters.forEach((el) => {
+          el.classList.remove('is-active', 'is-past');
+        });
+      }
+
+      function setSettledState() {
+        clearSequenceTimers();
+        isAnimating = false;
+        charNodes.forEach((node) => {
+          node.resolved = true;
+          node.el.textContent = node.target;
+          node.el.classList.remove('is-cycling');
+          node.el.classList.add('is-resolved');
+        });
+        cadenceLetters.forEach((el) => {
+          el.classList.remove('is-active');
+          el.classList.add('is-past');
+        });
+      }
+
+      function playDecipherSequence() {
+        if (prefersReducedMotion || charNodes.length === 0) {
+          setSettledState();
+          return;
+        }
+
+        clearSequenceTimers();
+        isAnimating = true;
+        setPreDecipherState();
+
+        // Cycle unresolved glyphs smoothly through the décima letters
+        let tick = 0;
+        cycleIntervalId = setInterval(() => {
+          tick++;
+          for (let i = 0; i < charNodes.length; i++) {
+            const node = charNodes[i];
+            if (!node.resolved) {
+              const schemeIdx = (tick + i) % DECIMA_SCHEME.length;
+              node.el.textContent = DECIMA_SCHEME[schemeIdx];
+            }
+          }
+        }, CYCLE_INTERVAL_MS);
+
+        // Lock in characters across 10 rhythmic décima beats
+        for (let beat = 0; beat < 10; beat++) {
+          const timerId = setTimeout(() => {
+            // Update cadence bar highlights
+            cadenceLetters.forEach((el, idx) => {
+              el.classList.toggle('is-active', idx === beat);
+              el.classList.toggle('is-past', idx < beat);
+            });
+
+            // Pluck corresponding vertical string on the harmonic canvas
+            const dir = beat % 2 === 0 ? 1 : -1;
+            pluckString(beat, dir * 5.8, canvasHeight * (0.42 + (beat % 3) * 0.08));
+
+            // Resolve all characters assigned to this beat
+            charNodes.forEach((node) => {
+              if (node.beat === beat) {
+                node.resolved = true;
+                node.el.textContent = node.target;
+                node.el.classList.remove('is-cycling');
+                node.el.classList.add('is-resolved');
+              }
+            });
+          }, INITIAL_PAUSE_MS + beat * BEAT_DURATION_MS);
+
+          beatTimers.push(timerId);
+        }
+
+        // Final settle state after the 10th beat
+        const finishTimer = setTimeout(() => {
+          setSettledState();
+        }, INITIAL_PAUSE_MS + 10 * BEAT_DURATION_MS + 450);
+        beatTimers.push(finishTimer);
+      }
+
+      // Allow on-demand replay via click or keyboard
+      if (replayTrigger) {
+        replayTrigger.addEventListener('click', () => {
+          measureCharWidths();
+          playDecipherSequence();
+        });
+        replayTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            measureCharWidths();
+            playDecipherSequence();
+          }
+        });
+      }
+
+      // Check whether this is the visitor's first open in the current session
+      function shouldAutoPlayIntro() {
+        if (prefersReducedMotion) return false;
+        try {
+          if (sessionStorage.getItem(SESSION_KEY) === '1') {
+            return false;
+          }
+          sessionStorage.setItem(SESSION_KEY, '1');
+          return true;
+        } catch (err) {
+          return true;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. INITIALIZATION & RESIZE HANDLING
+         ---------------------------------------------------------------------- */
+      buildCharSpans();
+      const autoPlay = shouldAutoPlayIntro();
+      if (autoPlay) {
+        setPreDecipherState();
+      } else {
+        setSettledState();
+      }
+
+      let resizeTimeout = null;
+      window.addEventListener('resize', () => {
+        initStrings();
+        if (prefersReducedMotion) drawStrings();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          if (!isAnimating) measureCharWidths();
+        }, 150);
+      });
+
+      window.onload = function () {
+        initStrings();
+        animateStrings();
+
+        const startIntro = () => {
+          measureCharWidths();
+          if (autoPlay) {
+            playDecipherSequence();
+          } else {
+            setSettledState();
+          }
+        };
+
+        if (document.fonts && document.fonts.ready) {
+          let started = false;
+          const safeStart = () => {
+            if (started) return;
+            started = true;
+            startIntro();
+          };
+          document.fonts.ready.then(safeStart).catch(safeStart);
+          setTimeout(safeStart, 300);
+        } else {
+          startIntro();
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
