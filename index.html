@@ -27,10 +27,16 @@
     };
   </script>
 
+  <!-- ========================================================================
+       STYLESHEET MODULE
+       To split for GitHub Pages: move everything inside <style> into
+       "styles.css" and replace this block with:
+       <link rel="stylesheet" href="styles.css" />
+       ======================================================================== -->
   <style>
-    /* ==========================================================================
-       DESIGN TOKENS — MATTE OBSIDIAN & ANTIQUE GOLD
-       ========================================================================== */
+    /* ------------------------------------------------------------------------
+       01. DESIGN TOKENS — MATTE OBSIDIAN & ANTIQUE GOLD
+       ------------------------------------------------------------------------ */
     :root {
       --bg-obsidian: #0B0A09;
       --bg-surface: #12100E;
@@ -41,6 +47,9 @@
       --hairline-gold: rgba(200, 159, 94, 0.34);
     }
 
+    /* ------------------------------------------------------------------------
+       02. BASE & SURFACE TEXTURE
+       ------------------------------------------------------------------------ */
     html, body {
       background-color: var(--bg-obsidian);
       color: var(--text-primary);
@@ -54,7 +63,7 @@
       color: var(--text-primary);
     }
 
-    /* Subtle Film-Grain Texture Overlay */
+    /* Subtle Film-Grain Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -66,9 +75,9 @@
       background-size: 3px 3px;
     }
 
-    /* ==========================================================================
-       MINIMALIST UNDERLINE LINK INTERACTION
-       ========================================================================== */
+    /* ------------------------------------------------------------------------
+       03. INTERACTIVE LINKS, CHIPS & ELEVATED CARDS
+       ------------------------------------------------------------------------ */
     .link-underline {
       position: relative;
       display: inline-block;
@@ -91,9 +100,37 @@
       transform-origin: left center;
     }
 
-    /* ==========================================================================
-       SCROLL REVEAL ANIMATION
-       ========================================================================== */
+    .modern-card {
+      background: linear-gradient(180deg, rgba(22, 19, 17, 0.92) 0%, rgba(15, 13, 12, 0.96) 100%);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.35s ease,
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease;
+    }
+    .modern-card-interactive:hover {
+      border-color: var(--hairline-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.85),
+                  0 0 0 1px rgba(200, 159, 94, 0.08);
+    }
+
+    .project-channel-pill {
+      background: rgba(11, 10, 9, 0.72);
+      border: 1px solid var(--hairline);
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+    .project-channel-pill:hover,
+    .project-channel-pill:focus-visible {
+      border-color: var(--hairline-gold);
+      background: rgba(200, 159, 94, 0.08);
+      color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    /* ------------------------------------------------------------------------
+       04. HERO DECIPHERING, CADENCE BAR & GAME VIEWPORT MOTION
+       ------------------------------------------------------------------------ */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -105,9 +142,6 @@
       transform: translateY(0);
     }
 
-    /* ==========================================================================
-       FUSED DÉCIMA DECIPHERING TITLE & CADENCE BAR
-       ========================================================================== */
     .decipher-char {
       display: inline-block;
       text-align: center;
@@ -148,24 +182,6 @@
       opacity: 0.75;
     }
 
-    /* ==========================================================================
-       MODERN MINIMALIST ELEVATED CARD SURFACES
-       ========================================================================== */
-    .modern-card {
-      background: linear-gradient(180deg, rgba(22, 19, 17, 0.92) 0%, rgba(15, 13, 12, 0.96) 100%);
-      border: 1px solid var(--hairline);
-      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.75);
-      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-    .modern-card-interactive:hover {
-      border-color: var(--hairline-gold);
-      transform: translateY(-3px);
-      box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(200, 159, 94, 0.08);
-    }
-
-    /* ==========================================================================
-       SUBTLE GAME STUDIO STATUS PULSE & VIEWPORT FRAMING
-       ========================================================================== */
     @keyframes subtlePulse {
       0%, 100% { opacity: 0.45; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.18); }
@@ -182,7 +198,71 @@
       transform: scale(1.03);
     }
 
-    /* Respect Reduced Motion Preferences */
+    /* Chord-to-Chord Video Sweep Layer */
+    #chord-video-sweep {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 1) 14%, rgba(0, 0, 0, 1) 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 1) 14%, rgba(0, 0, 0, 1) 86%, transparent 100%);
+    }
+
+    .chord-video-slot {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: scaleY(0.96);
+      filter: brightness(1.05) saturate(1) contrast(1.06);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s ease;
+      will-change: opacity, transform;
+    }
+
+    .chord-video-slot.is-active {
+      opacity: 0.85;
+      transform: scaleY(1);
+      filter: brightness(1.22) saturate(1.15) contrast(1.1);
+    }
+
+    .chord-video-slot.is-trailing {
+      opacity: 0.34;
+      transform: scaleY(1);
+      filter: brightness(1.08) saturate(1.05) contrast(1.06);
+      transition-duration: 0.95s;
+    }
+
+    .chord-video-slot.is-glimpse {
+      opacity: 0.65;
+      transform: scaleY(1);
+      filter: brightness(1.16) saturate(1.12) contrast(1.08);
+      transition-duration: 0.45s;
+    }
+
+    .chord-video-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chord-video-caption {
+      position: absolute;
+      bottom: 14%;
+      left: 50%;
+      transform: translateX(-50%);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 0.24em;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: rgba(240, 236, 228, 0.68);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* ------------------------------------------------------------------------
+       05. ACCESSIBILITY — REDUCED MOTION OVERRIDES
+       ------------------------------------------------------------------------ */
     @media (prefers-reduced-motion: reduce) {
       .reveal {
         opacity: 1;
@@ -193,10 +273,16 @@
       .decipher-char,
       .cadence-letter,
       .modern-card,
+      .project-channel-pill,
+      .chord-video-slot,
       .game-banner-trigger .banner-svg {
         transition: none;
       }
-      .modern-card-interactive:hover {
+      #chord-video-sweep {
+        display: none;
+      }
+      .modern-card-interactive:hover,
+      .project-channel-pill:hover {
         transform: none;
       }
       .status-dot {
@@ -247,14 +333,17 @@
          2. FULL-BLEED HERO WITH 10-STRING HARMONIC CANVAS & DECIPHERING TITLE
          ====================================================================== -->
     <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 pt-20 pb-16 overflow-hidden">
-      <!-- Interactive 10-String Harmonic Canvas -->
-      <canvas id="strings-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <!-- Chord-to-Chord Project Video Sweep Layer (Sits directly behind the 10 chords) -->
+      <div id="chord-video-sweep" class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
 
-      <!-- Subtle Radial Vignette for Editorial Contrast -->
-      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#0B0A09_88%)]" aria-hidden="true"></div>
+      <!-- Interactive 10-String Harmonic Canvas -->
+      <canvas id="strings-canvas" class="absolute inset-0 z-[1] w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <!-- Subtle Radial Vignette for Editorial Contrast (Softened so outer video sweeps stay vivid) -->
+      <div class="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(circle_at_center,rgba(11,10,9,0.22)_18%,rgba(11,10,9,0.72)_92%)]" aria-hidden="true"></div>
 
       <!-- Centered Hero Content -->
-      <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+      <div class="relative z-10 text-center max-w-4xl mx-auto">
         <!-- Studio Location & Discipline Eyebrow -->
         <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#8E877D] mb-8 sm:mb-10">
           Independent Video Game Studio &mdash; Puerto Rico
@@ -264,7 +353,7 @@
         <div id="decipher-replay-trigger" role="button" tabindex="0"
           aria-label="Décima Interactive. Click to replay the décima deciphering sequence."
           class="replay-trigger group focus:outline-none">
-          <h1 class="font-serif font-light tracking-[0.14em] uppercase leading-[1.04] select-none">
+          <h1 class="font-serif font-light tracking-[0.14em] uppercase leading-[1.04] select-none drop-shadow-[0_4px_24px_rgba(11,10,9,0.85)]">
             <span id="decipher-line-1" class="block text-5xl sm:text-7xl md:text-8xl text-[#F0ECE4]">DÉCIMA</span>
             <span id="decipher-line-2" class="block text-2xl sm:text-4xl md:text-5xl tracking-[0.3em] text-[#F0ECE4] mt-2 sm:mt-3">INTERACTIVE</span>
           </h1>
@@ -308,120 +397,23 @@
     </section>
 
     <!-- ======================================================================
-         3. FEATURED GAME SECTION (#games)
+         3. FEATURED GAMES SECTION (#games)
+         Populated cleanly from CONFIG.projects in the JavaScript module below
+         so each project maintains its own storefront & social links.
          ====================================================================== -->
     <section id="games" class="max-w-5xl mx-auto px-6 sm:px-10 py-28 sm:py-40 border-t border-[var(--hairline)]">
       <!-- Section Index -->
-      <div class="reveal mb-14">
+      <div class="reveal mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
           <span class="text-[#C89F5E]">01</span> / Games
         </p>
+        <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8E877D]/75">
+          Each title carries its own dedicated channels
+        </p>
       </div>
 
-      <!-- Modern Featured Game Showcase Card -->
-      <article class="reveal modern-card rounded-2xl p-4 sm:p-6 md:p-8">
-        <!-- Wide Interactive Game Viewport Banner (Click to Open Teaser) -->
-        <div id="banner-teaser-trigger" role="button" tabindex="0"
-          aria-label="Open Project 01 Teaser"
-          class="game-banner-trigger group relative w-full aspect-[21/9] min-h-[220px] bg-[#0E0C0A] border border-[var(--hairline)] rounded-xl overflow-hidden mb-8 sm:mb-10 cursor-pointer focus:outline-none focus:border-[#C89F5E]/60">
-          <!-- Atmospheric Game World Concept Frame (Pure SVG) -->
-          <svg class="banner-svg w-full h-full object-cover" viewBox="0 0 1200 514" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="1200" height="514" fill="#100E0C"/>
-            <!-- Soft Ambient Glow -->
-            <radialGradient id="ambientLight" cx="68%" cy="18%" r="65%">
-              <stop offset="0%" stop-color="#C89F5E" stop-opacity="0.18"/>
-              <stop offset="55%" stop-color="#12100E" stop-opacity="0.05"/>
-              <stop offset="100%" stop-color="#0B0A09" stop-opacity="0"/>
-            </radialGradient>
-            <rect width="1200" height="514" fill="url(#ambientLight)"/>
-
-            <!-- Quiet Diagonal Shaft of Warm Light -->
-            <linearGradient id="lightShaft" x1="780" y1="0" x2="480" y2="514" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#C89F5E" stop-opacity="0.2"/>
-              <stop offset="65%" stop-color="#F0ECE4" stop-opacity="0.035"/>
-              <stop offset="100%" stop-color="#0B0A09" stop-opacity="0"/>
-            </linearGradient>
-            <polygon points="710,0 910,0 590,514 370,514" fill="url(#lightShaft)"/>
-
-            <!-- Subtle Perspective Terrain / Floor Grid -->
-            <line x1="0" y1="382" x2="1200" y2="382" stroke="#F0ECE4" stroke-opacity="0.08" stroke-width="1"/>
-            <line x1="600" y1="382" x2="210" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
-            <line x1="600" y1="382" x2="990" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
-            <line x1="600" y1="382" x2="440" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
-            <line x1="600" y1="382" x2="760" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
-
-            <!-- Monolith Threshold & Lone Distant Silhouette -->
-            <rect x="528" y="106" width="144" height="276" fill="#0B0A09" fill-opacity="0.82" stroke="#F0ECE4" stroke-opacity="0.11" stroke-width="1"/>
-            <line x1="600" y1="106" x2="600" y2="382" stroke="#C89F5E" stroke-opacity="0.28" stroke-width="1"/>
-            <circle cx="600" cy="204" r="2.5" fill="#C89F5E" fill-opacity="0.8"/>
-            <!-- Minimalist Scale Figure at Threshold -->
-            <ellipse cx="600" cy="382" rx="18" ry="3" fill="#C89F5E" fill-opacity="0.16"/>
-            <rect x="597.5" y="348" width="5" height="32" rx="2.5" fill="#F0ECE4" fill-opacity="0.65"/>
-            <circle cx="600" cy="342" r="2.8" fill="#F0ECE4" fill-opacity="0.7"/>
-          </svg>
-
-          <!-- Minimalist Engine Viewport Corner Reticles -->
-          <span class="pointer-events-none absolute top-3.5 left-3.5 w-3 h-3 border-t border-l border-[#C89F5E]/45" aria-hidden="true"></span>
-          <span class="pointer-events-none absolute top-3.5 right-3.5 w-3 h-3 border-t border-r border-[#C89F5E]/45" aria-hidden="true"></span>
-          <span class="pointer-events-none absolute bottom-3.5 left-3.5 w-3 h-3 border-b border-l border-[#C89F5E]/45" aria-hidden="true"></span>
-          <span class="pointer-events-none absolute bottom-3.5 right-3.5 w-3 h-3 border-b border-r border-[#C89F5E]/45" aria-hidden="true"></span>
-
-          <!-- Subtle Viewport Telemetry & Play Cue -->
-          <div class="pointer-events-none absolute top-4 left-6 font-mono text-[9px] tracking-[0.22em] uppercase text-[#8E877D]/80">
-            PRJ_01 // PRE-ALPHA
-          </div>
-          <div class="pointer-events-none absolute bottom-4 right-6 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/75 group-hover:text-[#C89F5E] transition-colors">
-            <span>Preview Teaser</span>
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-[#F0ECE4]/25 group-hover:border-[#C89F5E]/70 transition-colors text-[8px] pl-0.5">&#9654;</span>
-          </div>
-        </div>
-
-        <!-- Project Header & Metadata -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start px-1 sm:px-2">
-          <div class="md:col-span-5">
-            <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#C89F5E] mb-3">
-              In Development &middot; Original IP
-            </p>
-            <h2 class="font-serif font-light text-3xl sm:text-4xl text-[#F0ECE4] leading-snug">
-              Project 01 &mdash; Unannounced Title
-            </h2>
-          </div>
-
-          <div class="md:col-span-7">
-            <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.8] mb-7">
-              Our debut interactive title, currently in active development. An original world built around atmosphere, tactile systems, and player discovery.
-            </p>
-
-            <!-- Crisp Game Spec Mini-Cards -->
-            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 font-mono">
-              <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
-                <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Platforms</dt>
-                <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">PC &amp; Consoles</dd>
-              </div>
-              <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
-                <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Stage</dt>
-                <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">Pre-Production</dd>
-              </div>
-              <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
-                <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Release</dt>
-                <dd class="text-[11px] tracking-[0.12em] uppercase text-[#C89F5E]">TBA</dd>
-              </div>
-            </dl>
-
-            <!-- Minimalist Underlined Action Links -->
-            <div class="flex flex-wrap items-center gap-8">
-              <button id="open-teaser-btn" type="button"
-                class="link-underline font-mono text-[11px] tracking-[0.2em] uppercase text-[#F0ECE4] hover:text-[#C89F5E] transition-colors py-1 focus:outline-none">
-                Watch Teaser &#8599;
-              </button>
-              <a href="#contact"
-                class="link-underline font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E877D] hover:text-[#F0ECE4] transition-colors py-1 focus:outline-none">
-                Follow Development &#8595;
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
+      <!-- Dynamic Project Cards Container -->
+      <div id="projects-container" class="space-y-12"></div>
     </section>
 
     <!-- ======================================================================
@@ -515,7 +507,7 @@
     </section>
 
     <!-- ======================================================================
-         5. CONTACT & PRESENCE SECTION (#contact)
+         5. STUDIO CONTACT & UMBRELLA CHANNELS SECTION (#contact)
          ====================================================================== -->
     <section id="contact" class="max-w-5xl mx-auto px-6 sm:px-10 py-28 sm:py-40 border-t border-[var(--hairline)]">
       <!-- Section Index -->
@@ -526,7 +518,7 @@
       </div>
 
       <!-- Modern Contact Card: Large Clean Serif Email + Inline Copy Confirmation -->
-      <div class="reveal modern-card rounded-2xl p-7 sm:p-10 mb-8">
+      <div class="reveal modern-card rounded-2xl p-7 sm:p-10 mb-10">
         <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-6">
           <button id="copy-email-btn" type="button" title="Click to copy email address"
             class="text-left font-serif font-light text-3xl sm:text-5xl md:text-6xl text-[#F0ECE4] hover:text-[#C89F5E] transition-colors break-all focus:outline-none">
@@ -544,15 +536,19 @@
         </p>
       </div>
 
-      <!-- Modern Grid of Storefront & Social Link Cards (Replace hrefs with your profiles) -->
-      <div class="reveal grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D]">
-        <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>Steam</span><span>&#8599;</span></a>
-        <a href="https://itch.io/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>itch.io</span><span>&#8599;</span></a>
-        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>YouTube</span><span>&#8599;</span></a>
-        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>X</span><span>&#8599;</span></a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>Instagram</span><span>&#8599;</span></a>
-        <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>TikTok</span><span>&#8599;</span></a>
-        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]"><span>Discord</span><span>&#8599;</span></a>
+      <!-- Studio-Wide Channels Label -->
+      <div class="reveal mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E]">
+          Studio Channels
+        </p>
+        <p class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8E877D]/75">
+          News &amp; updates across all Décima Interactive projects
+        </p>
+      </div>
+
+      <!-- Studio-Wide Social & Storefront Grid (Populated from CONFIG.studioChannels) -->
+      <div id="studio-channels-grid"
+        class="reveal grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D]">
       </div>
     </section>
 
@@ -567,7 +563,7 @@
   </footer>
 
   <!-- ========================================================================
-       DISTRACTION-FREE TEASER MODAL (Ready for YouTube Iframe Embed)
+       DISTRACTION-FREE TEASER MODAL (Dynamically reflects the selected project)
        ======================================================================== -->
   <div id="teaser-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
     class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-[#0B0A09]/92 backdrop-blur-md">
@@ -583,128 +579,438 @@
         </button>
       </div>
 
-      <!-- 16:9 Media Container (Swap this inner div with your YouTube iframe when ready) -->
-      <div class="aspect-video w-full bg-[#0B0A09] flex flex-col items-center justify-center px-8 text-center relative">
+      <!-- 16:9 Media Container (Auto-switches to iframe if project.teaser.embedUrl is set) -->
+      <div id="modal-media-container" class="aspect-video w-full bg-[#0B0A09] flex flex-col items-center justify-center px-8 text-center relative">
         <span class="pointer-events-none absolute top-4 left-4 w-3 h-3 border-t border-l border-[#C89F5E]/40" aria-hidden="true"></span>
         <span class="pointer-events-none absolute top-4 right-4 w-3 h-3 border-t border-r border-[#C89F5E]/40" aria-hidden="true"></span>
         <span class="pointer-events-none absolute bottom-4 left-4 w-3 h-3 border-b border-l border-[#C89F5E]/40" aria-hidden="true"></span>
         <span class="pointer-events-none absolute bottom-4 right-4 w-3 h-3 border-b border-r border-[#C89F5E]/40" aria-hidden="true"></span>
 
-        <p class="font-mono text-[10px] tracking-[0.26em] uppercase text-[#C89F5E] mb-3">
+        <p id="modal-status-label" class="font-mono text-[10px] tracking-[0.26em] uppercase text-[#C89F5E] mb-3">
           In Production
         </p>
-        <p class="font-serif font-light text-2xl sm:text-3xl text-[#F0ECE4] mb-3">
+        <p id="modal-headline" class="font-serif font-light text-2xl sm:text-3xl text-[#F0ECE4] mb-3">
           Reveal Trailer Coming Soon
         </p>
-        <p class="font-sans font-light text-xs sm:text-sm text-[#8E877D] max-w-md leading-relaxed">
-          Footage from Project 01 is currently under wraps. Follow our channels for the first gameplay look and development updates.
+        <p id="modal-copy" class="font-sans font-light text-xs sm:text-sm text-[#8E877D] max-w-md leading-relaxed">
+          Footage from Project 01 is currently under wraps. Follow its dedicated channels for the first gameplay look and development updates.
         </p>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       INTERACTIVE SCRIPTS: SCROLL REVEAL, MODAL, EMAIL COPY, 10-STRING CANVAS,
-       & FUSED DÉCIMA DECIPHERING SEQUENCE
+       JAVASCRIPT APPLICATION MODULES
+       To split for GitHub Pages: move everything inside <script> into
+       "app.js" and replace this block with:
+       <script src="app.js" defer></script>
        ======================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      const prefersReducedMotion = window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* ----------------------------------------------------------------------
+         00. CENTRALIZED STUDIO & PROJECT CONFIGURATION
+         Edit your studio links and add/update individual projects here.
+         ---------------------------------------------------------------------- */
+      const CONFIG = {
+        prefersReducedMotion: Boolean(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ),
+
+        // Studio-wide umbrella profiles (posts about every project & studio news)
+        studioChannels: [
+          { label: 'Steam', url: 'https://store.steampowered.com/' },
+          { label: 'itch.io', url: 'https://itch.io/' },
+          { label: 'YouTube', url: 'https://youtube.com/' },
+          { label: 'X', url: 'https://x.com/' },
+          { label: 'Instagram', url: 'https://instagram.com/' },
+          { label: 'TikTok', url: 'https://tiktok.com/' },
+          { label: 'Discord', url: 'https://discord.com/' },
+        ],
+
+        // Individual game projects — each with its own dedicated storefront & social profiles.
+        // To add Project 02, duplicate the object below and update its fields & channels.
+        projects: [
+          {
+            id: 'project-01',
+            telemetry: 'PRJ_01 // PRE-ALPHA',
+            eyebrow: 'In Development · Original IP',
+            title: 'Project 01 — Unannounced Title',
+            description:
+              'Our debut interactive title, currently in active development. An original world built around atmosphere, tactile systems, and player discovery.',
+            specs: {
+              platforms: 'PC & Consoles',
+              stage: 'Pre-Production',
+              release: 'TBA',
+            },
+            teaser: {
+              modalTitle: 'Project 01 — Teaser Preview',
+              statusLabel: 'In Production',
+              headline: 'Reveal Trailer Coming Soon',
+              copy: 'Footage from Project 01 is currently under wraps. Follow its dedicated channels for the first gameplay look and development updates.',
+              // Paste a YouTube embed URL here when ready (e.g. "https://www.youtube.com/embed/VIDEO_ID")
+              embedUrl: '',
+            },
+            // Dedicated social & storefront accounts specifically for Project 01
+            channels: [
+              { label: 'Steam', url: 'https://store.steampowered.com/' },
+              { label: 'itch.io', url: 'https://itch.io/' },
+              { label: 'YouTube', url: 'https://youtube.com/' },
+              { label: 'X', url: 'https://x.com/' },
+              { label: 'Instagram', url: 'https://instagram.com/' },
+              { label: 'TikTok', url: 'https://tiktok.com/' },
+              { label: 'Discord', url: 'https://discord.com/' },
+            ],
+          },
+        ],
+
+        // 9 video corridors positioned between the 10 vertical chords (chord i -> chord i+1).
+        // Drop your own muted .mp4 / .webm clips into `videoUrl` (e.g. "assets/clips/prj01-a.mp4").
+        // When `videoUrl` is empty, an atmospheric procedural game-preview motion scene plays instead.
+        heroSweepClips: [
+          { project: 'PRJ 01', label: '01 · Light', videoUrl: '', fallbackScene: 'lightShaft' },
+          { project: 'PRJ 01', label: '02 · Monolith', videoUrl: '', fallbackScene: 'monolith' },
+          { project: 'PRJ 01', label: '03 · Horizon', videoUrl: '', fallbackScene: 'gridHorizon' },
+          { project: 'PRJ 01', label: '04 · Rain', videoUrl: '', fallbackScene: 'rainStreaks' },
+          { project: 'PRJ 01', label: '05 · Eclipse', videoUrl: '', fallbackScene: 'eclipse' },
+          { project: 'PRJ 01', label: '06 · Embers', videoUrl: '', fallbackScene: 'embers' },
+          { project: 'PRJ 01', label: '07 · Pulse', videoUrl: '', fallbackScene: 'sonar' },
+          { project: 'PRJ 01', label: '08 · Prism', videoUrl: '', fallbackScene: 'prism' },
+          { project: 'PRJ 01', label: '09 · Beacon', videoUrl: '', fallbackScene: 'beacon' },
+        ],
+
+        decima: {
+          line1: 'DÉCIMA',
+          line2: 'INTERACTIVE',
+          scheme: ['A', 'B', 'B', 'A', 'A', 'C', 'C', 'D', 'D', 'C'],
+          beatDurationMs: 320,
+          initialPauseMs: 280,
+          cycleIntervalMs: 75,
+          settleDelayMs: 450,
+          sessionKey: 'decima_intro_played',
+        },
+
+        strings: {
+          count: 10,
+          stiffness: 0.085,
+          damping: 0.92,
+          baseAlpha: 0.055,
+          pointerImpulse: 4.2,
+          beatImpulse: 5.8,
+        },
+      };
 
       /* ----------------------------------------------------------------------
-         1. SCROLL REVEAL OBSERVER
+         01. PROJECTS & STUDIO CHANNELS RENDERER MODULE
+         Renders each project card with its own dedicated social/storefront
+         links, plus the studio-wide channels grid in #contact.
          ---------------------------------------------------------------------- */
-      const revealElements = document.querySelectorAll('.reveal');
-      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        revealElements.forEach((el) => el.classList.add('is-visible'));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                obs.unobserve(entry.target);
+      const ProjectsModule = {
+        init() {
+          this.renderProjects();
+          this.renderStudioChannels();
+        },
+
+        buildViewportSvg(projectId) {
+          const ambientId = `ambientLight-${projectId}`;
+          const shaftId = `lightShaft-${projectId}`;
+          return `
+            <svg class="banner-svg w-full h-full object-cover" viewBox="0 0 1200 514" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="1200" height="514" fill="#100E0C"/>
+              <radialGradient id="${ambientId}" cx="68%" cy="18%" r="65%">
+                <stop offset="0%" stop-color="#C89F5E" stop-opacity="0.18"/>
+                <stop offset="55%" stop-color="#12100E" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#0B0A09" stop-opacity="0"/>
+              </radialGradient>
+              <rect width="1200" height="514" fill="url(#${ambientId})"/>
+              <linearGradient id="${shaftId}" x1="780" y1="0" x2="480" y2="514" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C89F5E" stop-opacity="0.2"/>
+                <stop offset="65%" stop-color="#F0ECE4" stop-opacity="0.035"/>
+                <stop offset="100%" stop-color="#0B0A09" stop-opacity="0"/>
+              </linearGradient>
+              <polygon points="710,0 910,0 590,514 370,514" fill="url(#${shaftId})"/>
+              <line x1="0" y1="382" x2="1200" y2="382" stroke="#F0ECE4" stroke-opacity="0.08" stroke-width="1"/>
+              <line x1="600" y1="382" x2="210" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
+              <line x1="600" y1="382" x2="990" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
+              <line x1="600" y1="382" x2="440" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
+              <line x1="600" y1="382" x2="760" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
+              <rect x="528" y="106" width="144" height="276" fill="#0B0A09" fill-opacity="0.82" stroke="#F0ECE4" stroke-opacity="0.11" stroke-width="1"/>
+              <line x1="600" y1="106" x2="600" y2="382" stroke="#C89F5E" stroke-opacity="0.28" stroke-width="1"/>
+              <circle cx="600" cy="204" r="2.5" fill="#C89F5E" fill-opacity="0.8"/>
+              <ellipse cx="600" cy="382" rx="18" ry="3" fill="#C89F5E" fill-opacity="0.16"/>
+              <rect x="597.5" y="348" width="5" height="32" rx="2.5" fill="#F0ECE4" fill-opacity="0.65"/>
+              <circle cx="600" cy="342" r="2.8" fill="#F0ECE4" fill-opacity="0.7"/>
+            </svg>
+          `;
+        },
+
+        renderProjects() {
+          const container = document.getElementById('projects-container');
+          if (!container) return;
+
+          container.innerHTML = CONFIG.projects.map((project) => {
+            const channelLinks = (project.channels || [])
+              .map(
+                (ch) => `
+                  <a href="${ch.url}" target="_blank" rel="noopener noreferrer"
+                    aria-label="${project.title} on ${ch.label}"
+                    class="project-channel-pill rounded-lg px-3.5 py-2 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8E877D]">
+                    <span>${ch.label}</span>
+                    <span class="opacity-70">&#8599;</span>
+                  </a>
+                `
+              )
+              .join('');
+
+            return `
+              <article class="reveal modern-card rounded-2xl p-4 sm:p-6 md:p-8" data-project-id="${project.id}">
+                <!-- Wide Interactive Game Viewport Banner -->
+                <div role="button" tabindex="0" data-open-teaser="${project.id}"
+                  aria-label="Open ${project.title} Teaser"
+                  class="game-banner-trigger group relative w-full aspect-[21/9] min-h-[220px] bg-[#0E0C0A] border border-[var(--hairline)] rounded-xl overflow-hidden mb-8 sm:mb-10 cursor-pointer focus:outline-none focus:border-[#C89F5E]/60">
+                  ${this.buildViewportSvg(project.id)}
+
+                  <span class="pointer-events-none absolute top-3.5 left-3.5 w-3 h-3 border-t border-l border-[#C89F5E]/45" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute top-3.5 right-3.5 w-3 h-3 border-t border-r border-[#C89F5E]/45" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute bottom-3.5 left-3.5 w-3 h-3 border-b border-l border-[#C89F5E]/45" aria-hidden="true"></span>
+                  <span class="pointer-events-none absolute bottom-3.5 right-3.5 w-3 h-3 border-b border-r border-[#C89F5E]/45" aria-hidden="true"></span>
+
+                  <div class="pointer-events-none absolute top-4 left-6 font-mono text-[9px] tracking-[0.22em] uppercase text-[#8E877D]/80">
+                    ${project.telemetry}
+                  </div>
+                  <div class="pointer-events-none absolute bottom-4 right-6 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/75 group-hover:text-[#C89F5E] transition-colors">
+                    <span>Preview Teaser</span>
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-[#F0ECE4]/25 group-hover:border-[#C89F5E]/70 transition-colors text-[8px] pl-0.5">&#9654;</span>
+                  </div>
+                </div>
+
+                <!-- Project Header & Metadata -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start px-1 sm:px-2">
+                  <div class="md:col-span-5">
+                    <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#C89F5E] mb-3">
+                      ${project.eyebrow}
+                    </p>
+                    <h2 class="font-serif font-light text-3xl sm:text-4xl text-[#F0ECE4] leading-snug mb-6">
+                      ${project.title}
+                    </h2>
+                    <button type="button" data-open-teaser="${project.id}"
+                      class="link-underline font-mono text-[11px] tracking-[0.2em] uppercase text-[#F0ECE4] hover:text-[#C89F5E] transition-colors py-1 focus:outline-none">
+                      Watch Teaser &#8599;
+                    </button>
+                  </div>
+
+                  <div class="md:col-span-7">
+                    <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.8] mb-7">
+                      ${project.description}
+                    </p>
+
+                    <!-- Crisp Game Spec Mini-Cards -->
+                    <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
+                      <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
+                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Platforms</dt>
+                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">${project.specs.platforms}</dd>
+                      </div>
+                      <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
+                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Stage</dt>
+                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">${project.specs.stage}</dd>
+                      </div>
+                      <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
+                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Release</dt>
+                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#C89F5E]">${project.specs.release}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+
+                <!-- Project-Specific Storefront & Social Channels Bar -->
+                <div class="mt-8 pt-6 border-t border-[var(--hairline)] px-1 sm:px-2 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="shrink-0">
+                    <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E]">
+                      Project Channels
+                    </p>
+                    <p class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8E877D]/75 mt-0.5">
+                      Official profiles for this title
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${channelLinks}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+        },
+
+        renderStudioChannels() {
+          const grid = document.getElementById('studio-channels-grid');
+          if (!grid) return;
+
+          grid.innerHTML = CONFIG.studioChannels
+            .map(
+              (ch) => `
+                <a href="${ch.url}" target="_blank" rel="noopener noreferrer"
+                  aria-label="Décima Interactive Studio on ${ch.label}"
+                  class="modern-card modern-card-interactive rounded-xl px-4 py-3.5 flex items-center justify-between hover:text-[#C89F5E]">
+                  <span>${ch.label}</span>
+                  <span>&#8599;</span>
+                </a>
+              `
+            )
+            .join('');
+        },
+      };
+
+      /* ----------------------------------------------------------------------
+         02. SCROLL REVEAL MODULE
+         Reveals .reveal sections gracefully as they enter the viewport.
+         ---------------------------------------------------------------------- */
+      const ScrollRevealModule = {
+        init() {
+          const elements = document.querySelectorAll('.reveal');
+          if (!elements.length) return;
+
+          if (CONFIG.prefersReducedMotion || !('IntersectionObserver' in window)) {
+            elements.forEach((el) => el.classList.add('is-visible'));
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+          );
+
+          elements.forEach((el) => observer.observe(el));
+        },
+      };
+
+      /* ----------------------------------------------------------------------
+         03. TEASER MODAL MODULE
+         Opens the trailer modal populated with the clicked project's metadata
+         or YouTube embed URL.
+         ---------------------------------------------------------------------- */
+      const TeaserModalModule = {
+        modal: null,
+        closeBtn: null,
+        titleEl: null,
+        mediaContainer: null,
+        defaultPlaceholderHtml: '',
+
+        init() {
+          this.modal = document.getElementById('teaser-modal');
+          this.closeBtn = document.getElementById('close-teaser-btn');
+          this.titleEl = document.getElementById('modal-title');
+          this.mediaContainer = document.getElementById('modal-media-container');
+
+          if (!this.modal || !this.mediaContainer) return;
+          this.defaultPlaceholderHtml = this.mediaContainer.innerHTML;
+
+          // Delegate clicks and keyboard triggers for any project card
+          const projectsContainer = document.getElementById('projects-container');
+          if (projectsContainer) {
+            projectsContainer.addEventListener('click', (e) => {
+              const trigger = e.target.closest('[data-open-teaser]');
+              if (trigger) {
+                this.open(trigger.getAttribute('data-open-teaser'));
               }
             });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-        );
-        revealElements.forEach((el) => observer.observe(el));
-      }
-
-      /* ----------------------------------------------------------------------
-         2. TEASER MODAL CONTROLS
-         ---------------------------------------------------------------------- */
-      const teaserModal = document.getElementById('teaser-modal');
-      const openTeaserBtn = document.getElementById('open-teaser-btn');
-      const bannerTeaserTrigger = document.getElementById('banner-teaser-trigger');
-      const closeTeaserBtn = document.getElementById('close-teaser-btn');
-
-      function openModal() {
-        if (!teaserModal) return;
-        teaserModal.classList.remove('hidden');
-        teaserModal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-        if (closeTeaserBtn) closeTeaserBtn.focus();
-      }
-
-      function closeModal() {
-        if (!teaserModal) return;
-        teaserModal.classList.add('hidden');
-        teaserModal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-
-      if (openTeaserBtn) openTeaserBtn.addEventListener('click', openModal);
-      if (bannerTeaserTrigger) {
-        bannerTeaserTrigger.addEventListener('click', openModal);
-        bannerTeaserTrigger.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openModal();
+            projectsContainer.addEventListener('keydown', (e) => {
+              const trigger = e.target.closest('[data-open-teaser]');
+              if (trigger && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                this.open(trigger.getAttribute('data-open-teaser'));
+              }
+            });
           }
-        });
-      }
-      if (closeTeaserBtn) closeTeaserBtn.addEventListener('click', closeModal);
-      if (teaserModal) {
-        teaserModal.addEventListener('click', (e) => {
-          if (e.target === teaserModal) closeModal();
-        });
-      }
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && teaserModal && !teaserModal.classList.contains('hidden')) {
-          closeModal();
-        }
-      });
+
+          if (this.closeBtn) {
+            this.closeBtn.addEventListener('click', () => this.close());
+          }
+
+          this.modal.addEventListener('click', (e) => {
+            if (e.target === this.modal) this.close();
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !this.modal.classList.contains('hidden')) {
+              this.close();
+            }
+          });
+        },
+
+        open(projectId) {
+          if (!this.modal) return;
+          const project = CONFIG.projects.find((p) => p.id === projectId) || CONFIG.projects[0];
+
+          if (project && project.teaser) {
+            if (this.titleEl) this.titleEl.textContent = project.teaser.modalTitle;
+
+            if (project.teaser.embedUrl) {
+              this.mediaContainer.innerHTML = `
+                <iframe class="w-full h-full" src="${project.teaser.embedUrl}"
+                  title="${project.teaser.modalTitle}" frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+              `;
+            } else {
+              this.mediaContainer.innerHTML = this.defaultPlaceholderHtml;
+              const statusEl = document.getElementById('modal-status-label');
+              const headlineEl = document.getElementById('modal-headline');
+              const copyEl = document.getElementById('modal-copy');
+              if (statusEl) statusEl.textContent = project.teaser.statusLabel;
+              if (headlineEl) headlineEl.textContent = project.teaser.headline;
+              if (copyEl) copyEl.textContent = project.teaser.copy;
+            }
+          }
+
+          this.modal.classList.remove('hidden');
+          this.modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          if (this.closeBtn) this.closeBtn.focus();
+        },
+
+        close() {
+          if (!this.modal) return;
+          this.modal.classList.add('hidden');
+          this.modal.classList.remove('flex');
+          document.body.style.overflow = '';
+          // Reset media container so any active video iframe stops playing
+          if (this.mediaContainer) {
+            this.mediaContainer.innerHTML = this.defaultPlaceholderHtml;
+          }
+        },
+      };
 
       /* ----------------------------------------------------------------------
-         3. ONE-CLICK EMAIL COPY (iFrame-Safe execCommand Fallback)
+         04. EMAIL COPY MODULE
+         Copies the studio contact email with safe fallbacks and inline status.
          ---------------------------------------------------------------------- */
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-      const studioEmailEl = document.getElementById('studio-email');
-      const copyStatusEl = document.getElementById('copy-status');
-      let copyTimer = null;
+      const EmailCopyModule = {
+        statusEl: null,
+        hideTimer: null,
 
-      function showCopyFeedback() {
-        if (!copyStatusEl) return;
-        copyStatusEl.classList.remove('opacity-0');
-        copyStatusEl.classList.add('opacity-100');
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => {
-          copyStatusEl.classList.remove('opacity-100');
-          copyStatusEl.classList.add('opacity-0');
-        }, 2200);
-      }
+        init() {
+          const copyBtn = document.getElementById('copy-email-btn');
+          const emailEl = document.getElementById('studio-email');
+          this.statusEl = document.getElementById('copy-status');
 
-      if (copyEmailBtn && studioEmailEl) {
-        copyEmailBtn.addEventListener('click', () => {
-          const email = studioEmailEl.textContent.trim();
+          if (!copyBtn || !emailEl) return;
+
+          copyBtn.addEventListener('click', () => {
+            this.copyText(emailEl.textContent.trim());
+          });
+        },
+
+        copyText(text) {
           try {
             const tempInput = document.createElement('textarea');
-            tempInput.value = email;
+            tempInput.value = text;
             tempInput.setAttribute('readonly', '');
             tempInput.style.position = 'fixed';
             tempInput.style.opacity = '0';
@@ -712,388 +1018,746 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showCopyFeedback();
+            this.showFeedback();
           } catch (err) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(email).then(showCopyFeedback).catch(() => {});
+              navigator.clipboard.writeText(text).then(() => this.showFeedback()).catch(() => {});
             }
           }
-        });
-      }
+        },
+
+        showFeedback() {
+          if (!this.statusEl) return;
+          this.statusEl.classList.remove('opacity-0');
+          this.statusEl.classList.add('opacity-100');
+          clearTimeout(this.hideTimer);
+          this.hideTimer = setTimeout(() => {
+            this.statusEl.classList.remove('opacity-100');
+            this.statusEl.classList.add('opacity-0');
+          }, 2200);
+        },
+      };
 
       /* ----------------------------------------------------------------------
-         4. INTERACTIVE 10-STRING HARMONIC CANVAS
-         Evokes the 10 lines of a décima & 10 strings of the Puerto Rican cuatro.
+         05. HARMONIC 10-STRING CANVAS MODULE
+         Renders 10 vertical damped strings in the hero background.
          ---------------------------------------------------------------------- */
-      const heroSection = document.getElementById('hero');
-      const canvas = document.getElementById('strings-canvas');
-      const ctx = canvas ? canvas.getContext('2d') : null;
-      const STRING_COUNT = 10;
-      const strings = [];
-      let canvasWidth = 0;
-      let canvasHeight = 0;
-      let lastPointerX = null;
+      const HarmonicCanvasModule = {
+        heroEl: null,
+        canvas: null,
+        ctx: null,
+        strings: [],
+        width: 0,
+        height: 0,
+        lastPointerX: null,
 
-      function initStrings() {
-        if (!canvas || !heroSection) return;
-        const rect = heroSection.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvasWidth = rect.width;
-        canvasHeight = rect.height;
-        canvas.width = Math.floor(canvasWidth * dpr);
-        canvas.height = Math.floor(canvasHeight * dpr);
-        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        init() {
+          this.heroEl = document.getElementById('hero');
+          this.canvas = document.getElementById('strings-canvas');
+          this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+          if (!this.heroEl || !this.canvas || !this.ctx) return;
 
-        const horizontalMargin = Math.max(canvasWidth * 0.1, 28);
-        const usableWidth = Math.max(canvasWidth - horizontalMargin * 2, 100);
-        const step = usableWidth / (STRING_COUNT - 1);
+          this.resize();
+          this.bindEvents();
+          this.animate();
+        },
 
-        if (strings.length === 0) {
-          for (let i = 0; i < STRING_COUNT; i++) {
-            strings.push({
-              x: horizontalMargin + i * step,
-              amplitude: 0,
-              velocity: 0,
-              phase: 0,
-              glow: 0,
-              pluckY: canvasHeight * 0.5,
-            });
-          }
-        } else {
-          for (let i = 0; i < STRING_COUNT; i++) {
-            strings[i].x = horizontalMargin + i * step;
-          }
-        }
-      }
+        resize() {
+          if (!this.heroEl || !this.canvas || !this.ctx) return;
+          const rect = this.heroEl.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      /**
-       * Programmatically plucks a string (0-9) with damped harmonic oscillation.
-       */
-      function pluckString(index, impulse, yPos) {
-        if (prefersReducedMotion || index < 0 || index >= strings.length) return;
-        const s = strings[index];
-        s.velocity += impulse;
-        s.glow = Math.min(1, s.glow + 0.9);
-        s.pluckY = typeof yPos === 'number' ? yPos : canvasHeight * 0.5;
-      }
+          this.width = rect.width;
+          this.height = rect.height;
+          this.canvas.width = Math.floor(this.width * dpr);
+          this.canvas.height = Math.floor(this.height * dpr);
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      function handlePointerMove(clientX, clientY) {
-        if (prefersReducedMotion || !heroSection || strings.length === 0) return;
-        const rect = heroSection.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
+          const margin = Math.max(this.width * 0.1, 28);
+          const usableWidth = Math.max(this.width - margin * 2, 100);
+          const step = usableWidth / (CONFIG.strings.count - 1);
 
-        if (lastPointerX !== null) {
-          const direction = x >= lastPointerX ? 1 : -1;
-          for (let i = 0; i < strings.length; i++) {
-            const sx = strings[i].x;
-            const crossed = (lastPointerX < sx && x >= sx) || (lastPointerX > sx && x <= sx);
-            if (crossed) {
-              pluckString(i, direction * 4.2, y);
+          if (this.strings.length === 0) {
+            for (let i = 0; i < CONFIG.strings.count; i++) {
+              this.strings.push({
+                x: margin + i * step,
+                amplitude: 0,
+                velocity: 0,
+                glow: 0,
+                pluckY: this.height * 0.5,
+              });
             }
-          }
-        }
-        lastPointerX = x;
-      }
-
-      if (heroSection) {
-        heroSection.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
-        heroSection.addEventListener('mouseleave', () => { lastPointerX = null; });
-        heroSection.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches.length > 0) {
-            handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }, { passive: true });
-        heroSection.addEventListener('touchend', () => { lastPointerX = null; });
-      }
-
-      function drawStrings() {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-
-        for (let i = 0; i < strings.length; i++) {
-          const s = strings[i];
-
-          // Damped spring physics
-          const stiffness = 0.085;
-          const damping = 0.92;
-          const force = -stiffness * s.amplitude;
-          s.velocity = (s.velocity + force) * damping;
-          s.amplitude += s.velocity;
-          s.glow *= 0.965;
-
-          if (Math.abs(s.amplitude) < 0.01 && Math.abs(s.velocity) < 0.01) {
-            s.amplitude = 0;
-            s.velocity = 0;
-          }
-
-          const baseAlpha = 0.055;
-          const goldAlpha = s.glow * 0.36;
-
-          ctx.beginPath();
-          ctx.moveTo(s.x, 0);
-          ctx.quadraticCurveTo(s.x + s.amplitude * 2.2, s.pluckY, s.x, canvasHeight);
-
-          if (goldAlpha > 0.01) {
-            ctx.strokeStyle = `rgba(200, 159, 94, ${baseAlpha + goldAlpha})`;
-            ctx.lineWidth = 1 + s.glow * 0.6;
           } else {
-            ctx.strokeStyle = `rgba(240, 236, 228, ${baseAlpha})`;
-            ctx.lineWidth = 1;
-          }
-          ctx.stroke();
-        }
-      }
-
-      function animateStrings() {
-        drawStrings();
-        if (!prefersReducedMotion) {
-          requestAnimationFrame(animateStrings);
-        }
-      }
-
-      /* ----------------------------------------------------------------------
-         5. FUSED DÉCIMA DECIPHERING SEQUENCE (A B B A A C C D D C)
-         Plays automatically on first open of the session; replayable anytime.
-         ---------------------------------------------------------------------- */
-      const DECIMA_SCHEME = ['A', 'B', 'B', 'A', 'A', 'C', 'C', 'D', 'D', 'C'];
-      const BEAT_DURATION_MS = 320;
-      const INITIAL_PAUSE_MS = 280;
-      const CYCLE_INTERVAL_MS = 75;
-      const SESSION_KEY = 'decima_intro_played';
-
-      const line1El = document.getElementById('decipher-line-1');
-      const line2El = document.getElementById('decipher-line-2');
-      const cadenceLetters = Array.from(document.querySelectorAll('#cadence-bar .cadence-letter'));
-      const replayTrigger = document.getElementById('decipher-replay-trigger');
-
-      const LINE1_TEXT = 'DÉCIMA';
-      const LINE2_TEXT = 'INTERACTIVE';
-
-      let charNodes = [];
-      let beatTimers = [];
-      let cycleIntervalId = null;
-      let isAnimating = false;
-
-      /**
-       * Splits both title lines into measured inline-block character spans
-       * so glyph cycling never causes horizontal layout jitter.
-       */
-      function buildCharSpans() {
-        if (!line1El || !line2El) return;
-        charNodes = [];
-
-        function populateLine(el, text) {
-          el.innerHTML = '';
-          const chars = Array.from(text);
-          chars.forEach((ch) => {
-            const span = document.createElement('span');
-            span.className = 'decipher-char is-resolved';
-            span.textContent = ch;
-            el.appendChild(span);
-            charNodes.push({
-              el: span,
-              target: ch,
-              resolved: true,
-              beat: 0,
-            });
-          });
-        }
-
-        populateLine(line1El, LINE1_TEXT);
-        populateLine(line2El, LINE2_TEXT);
-
-        // Assign each character to one of the 10 décima beats (0..9)
-        const total = charNodes.length;
-        charNodes.forEach((node, idx) => {
-          node.beat = Math.min(9, Math.floor((idx / total) * 10));
-        });
-
-        measureCharWidths();
-      }
-
-      function measureCharWidths() {
-        charNodes.forEach((node) => {
-          node.el.style.width = '';
-          node.el.textContent = node.target;
-        });
-        charNodes.forEach((node) => {
-          const w = node.el.getBoundingClientRect().width;
-          if (w > 0) {
-            node.el.style.width = `${w}px`;
-          }
-        });
-      }
-
-      function clearSequenceTimers() {
-        beatTimers.forEach((id) => clearTimeout(id));
-        beatTimers = [];
-        if (cycleIntervalId !== null) {
-          clearInterval(cycleIntervalId);
-          cycleIntervalId = null;
-        }
-      }
-
-      function setPreDecipherState() {
-        charNodes.forEach((node, idx) => {
-          node.resolved = false;
-          node.el.textContent = DECIMA_SCHEME[idx % DECIMA_SCHEME.length];
-          node.el.classList.remove('is-resolved');
-          node.el.classList.add('is-cycling');
-        });
-        cadenceLetters.forEach((el) => {
-          el.classList.remove('is-active', 'is-past');
-        });
-      }
-
-      function setSettledState() {
-        clearSequenceTimers();
-        isAnimating = false;
-        charNodes.forEach((node) => {
-          node.resolved = true;
-          node.el.textContent = node.target;
-          node.el.classList.remove('is-cycling');
-          node.el.classList.add('is-resolved');
-        });
-        cadenceLetters.forEach((el) => {
-          el.classList.remove('is-active');
-          el.classList.add('is-past');
-        });
-      }
-
-      function playDecipherSequence() {
-        if (prefersReducedMotion || charNodes.length === 0) {
-          setSettledState();
-          return;
-        }
-
-        clearSequenceTimers();
-        isAnimating = true;
-        setPreDecipherState();
-
-        // Cycle unresolved glyphs smoothly through the décima letters
-        let tick = 0;
-        cycleIntervalId = setInterval(() => {
-          tick++;
-          for (let i = 0; i < charNodes.length; i++) {
-            const node = charNodes[i];
-            if (!node.resolved) {
-              const schemeIdx = (tick + i) % DECIMA_SCHEME.length;
-              node.el.textContent = DECIMA_SCHEME[schemeIdx];
+            for (let i = 0; i < CONFIG.strings.count; i++) {
+              this.strings[i].x = margin + i * step;
             }
           }
-        }, CYCLE_INTERVAL_MS);
 
-        // Lock in characters across 10 rhythmic décima beats
-        for (let beat = 0; beat < 10; beat++) {
-          const timerId = setTimeout(() => {
-            // Update cadence bar highlights
-            cadenceLetters.forEach((el, idx) => {
-              el.classList.toggle('is-active', idx === beat);
-              el.classList.toggle('is-past', idx < beat);
+          ChordVideoSweepModule.syncLayout(this.strings, this.height);
+
+          if (CONFIG.prefersReducedMotion) this.draw();
+        },
+
+        bindEvents() {
+          this.heroEl.addEventListener('mousemove', (e) => this.handlePointerMove(e.clientX, e.clientY));
+          this.heroEl.addEventListener('mouseleave', () => { this.lastPointerX = null; });
+          this.heroEl.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches.length > 0) {
+              this.handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+          this.heroEl.addEventListener('touchend', () => { this.lastPointerX = null; });
+        },
+
+        handlePointerMove(clientX, clientY) {
+          if (CONFIG.prefersReducedMotion || !this.strings.length) return;
+          const rect = this.heroEl.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+
+          if (this.lastPointerX !== null) {
+            const direction = x >= this.lastPointerX ? 1 : -1;
+            for (let i = 0; i < this.strings.length; i++) {
+              const sx = this.strings[i].x;
+              const crossed = (this.lastPointerX < sx && x >= sx) || (this.lastPointerX > sx && x <= sx);
+              if (crossed) {
+                this.pluck(i, direction * CONFIG.strings.pointerImpulse, y);
+                // Softly reveal the video corridor adjacent to the plucked chord
+                const slotIdx = direction > 0 ? i : i - 1;
+                ChordVideoSweepModule.pulseSlot(slotIdx);
+              }
+            }
+          }
+          this.lastPointerX = x;
+        },
+
+        pluck(index, impulse, yPos) {
+          if (CONFIG.prefersReducedMotion || index < 0 || index >= this.strings.length) return;
+          const s = this.strings[index];
+          s.velocity += impulse;
+          s.glow = Math.min(1, s.glow + 0.9);
+          s.pluckY = typeof yPos === 'number' ? yPos : this.height * 0.5;
+        },
+
+        draw() {
+          if (!this.ctx) return;
+          this.ctx.clearRect(0, 0, this.width, this.height);
+
+          for (let i = 0; i < this.strings.length; i++) {
+            const s = this.strings[i];
+            const force = -CONFIG.strings.stiffness * s.amplitude;
+            s.velocity = (s.velocity + force) * CONFIG.strings.damping;
+            s.amplitude += s.velocity;
+            s.glow *= 0.965;
+
+            if (Math.abs(s.amplitude) < 0.01 && Math.abs(s.velocity) < 0.01) {
+              s.amplitude = 0;
+              s.velocity = 0;
+            }
+
+            const goldAlpha = s.glow * 0.36;
+            this.ctx.beginPath();
+            this.ctx.moveTo(s.x, 0);
+            this.ctx.quadraticCurveTo(s.x + s.amplitude * 2.2, s.pluckY, s.x, this.height);
+
+            if (goldAlpha > 0.01) {
+              this.ctx.strokeStyle = `rgba(200, 159, 94, ${CONFIG.strings.baseAlpha + goldAlpha})`;
+              this.ctx.lineWidth = 1 + s.glow * 0.6;
+            } else {
+              this.ctx.strokeStyle = `rgba(240, 236, 228, ${CONFIG.strings.baseAlpha})`;
+              this.ctx.lineWidth = 1;
+            }
+            this.ctx.stroke();
+          }
+        },
+
+        animate() {
+          this.draw();
+          if (!CONFIG.prefersReducedMotion) {
+            requestAnimationFrame(() => this.animate());
+          }
+        },
+      };
+
+      /* ----------------------------------------------------------------------
+         05B. CHORD VIDEO SWEEP MODULE
+         Places 9 vertical video corridors precisely between the 10 hero chords
+         (chord i to chord i+1) and sweeps them in sync with the décima beats.
+         Supports real <video> files via CONFIG.heroSweepClips[i].videoUrl
+         with atmospheric procedural canvas previews as automatic fallbacks.
+         ---------------------------------------------------------------------- */
+      const ChordVideoSweepModule = {
+        container: null,
+        slots: [],
+        activeBeat: -1,
+        rafId: null,
+        startTime: 0,
+
+        init() {
+          this.container = document.getElementById('chord-video-sweep');
+          if (!this.container || CONFIG.prefersReducedMotion) return;
+
+          this.container.innerHTML = '';
+          this.slots = [];
+
+          const slotCount = CONFIG.strings.count - 1;
+          for (let i = 0; i < slotCount; i++) {
+            const clip = CONFIG.heroSweepClips[i % CONFIG.heroSweepClips.length];
+            const slotEl = document.createElement('div');
+            slotEl.className = 'chord-video-slot';
+            slotEl.dataset.slotIndex = String(i);
+
+            let videoEl = null;
+            let canvasEl = null;
+            let ctx = null;
+
+            if (clip && clip.videoUrl) {
+              videoEl = document.createElement('video');
+              videoEl.className = 'chord-video-media';
+              videoEl.src = clip.videoUrl;
+              videoEl.muted = true;
+              videoEl.loop = true;
+              videoEl.playsInline = true;
+              videoEl.preload = 'metadata';
+              slotEl.appendChild(videoEl);
+            } else {
+              canvasEl = document.createElement('canvas');
+              canvasEl.className = 'chord-video-media';
+              ctx = canvasEl.getContext('2d');
+              slotEl.appendChild(canvasEl);
+            }
+
+            if (clip && clip.label) {
+              const caption = document.createElement('span');
+              caption.className = 'chord-video-caption font-mono';
+              caption.textContent = clip.label;
+              slotEl.appendChild(caption);
+            }
+
+            this.container.appendChild(slotEl);
+            this.slots.push({
+              el: slotEl,
+              video: videoEl,
+              canvas: canvasEl,
+              ctx,
+              scene: clip ? clip.fallbackScene : 'lightShaft',
+              width: 0,
+              height: 0,
+              glimpseTimer: null,
+              isVisible: false,
             });
+          }
 
-            // Pluck corresponding vertical string on the harmonic canvas
-            const dir = beat % 2 === 0 ? 1 : -1;
-            pluckString(beat, dir * 5.8, canvasHeight * (0.42 + (beat % 3) * 0.08));
+          if (HarmonicCanvasModule.strings.length) {
+            this.syncLayout(HarmonicCanvasModule.strings, HarmonicCanvasModule.height);
+          }
 
-            // Resolve all characters assigned to this beat
-            charNodes.forEach((node) => {
-              if (node.beat === beat) {
-                node.resolved = true;
-                node.el.textContent = node.target;
-                node.el.classList.remove('is-cycling');
-                node.el.classList.add('is-resolved');
+          this.startTime = performance.now();
+          this.startLoop();
+        },
+
+        syncLayout(strings, height) {
+          if (!this.slots.length || !strings || strings.length < 2) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+          for (let i = 0; i < this.slots.length; i++) {
+            const leftX = strings[i].x;
+            const rightX = strings[i + 1].x;
+            const slotW = Math.max(rightX - leftX, 1);
+            const slot = this.slots[i];
+
+            slot.el.style.left = `${leftX}px`;
+            slot.el.style.width = `${slotW}px`;
+            slot.width = slotW;
+            slot.height = height;
+
+            if (slot.canvas && slot.ctx) {
+              slot.canvas.width = Math.max(1, Math.floor(slotW * dpr));
+              slot.canvas.height = Math.max(1, Math.floor(height * dpr));
+              slot.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+          }
+        },
+
+        activateBeat(beat) {
+          if (CONFIG.prefersReducedMotion || !this.slots.length) return;
+          this.activeBeat = beat;
+
+          this.slots.forEach((slot, idx) => {
+            clearTimeout(slot.glimpseTimer);
+            slot.el.classList.remove('is-glimpse');
+
+            const isActive = idx === beat;
+            const isTrailing = idx === beat - 1;
+
+            slot.el.classList.toggle('is-active', isActive);
+            slot.el.classList.toggle('is-trailing', isTrailing);
+            slot.isVisible = isActive || isTrailing;
+
+            if (slot.video) {
+              if (slot.isVisible) {
+                slot.video.play().catch(() => {});
+              } else {
+                slot.video.pause();
+              }
+            }
+          });
+        },
+
+        pulseSlot(index) {
+          if (
+            CONFIG.prefersReducedMotion ||
+            DecimaDecipherModule.isAnimating ||
+            index < 0 ||
+            index >= this.slots.length
+          ) {
+            return;
+          }
+
+          const slot = this.slots[index];
+          clearTimeout(slot.glimpseTimer);
+          slot.el.classList.add('is-glimpse');
+          slot.isVisible = true;
+          if (slot.video) slot.video.play().catch(() => {});
+
+          slot.glimpseTimer = setTimeout(() => {
+            slot.el.classList.remove('is-glimpse');
+            if (!slot.el.classList.contains('is-active') && !slot.el.classList.contains('is-trailing')) {
+              slot.isVisible = false;
+              if (slot.video) slot.video.pause();
+            }
+          }, 900);
+        },
+
+        clearAll() {
+          this.activeBeat = -1;
+          this.slots.forEach((slot) => {
+            clearTimeout(slot.glimpseTimer);
+            slot.el.classList.remove('is-active', 'is-trailing', 'is-glimpse');
+            slot.isVisible = false;
+            if (slot.video) slot.video.pause();
+          });
+        },
+
+        drawFallbackScene(slot, t) {
+          const { ctx, width: w, height: h, scene } = slot;
+          if (!ctx || w <= 0 || h <= 0) return;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Warm luminous base gradient so each corridor reads clearly during the sweep
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, '#16120E');
+          bg.addColorStop(0.5, '#282018');
+          bg.addColorStop(1, '#110E0B');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          switch (scene) {
+            case 'lightShaft': {
+              const drift = Math.sin(t * 0.8) * (w * 0.25);
+              const grad = ctx.createLinearGradient(w * 0.5 + drift, 0, w * 0.3, h);
+              grad.addColorStop(0, 'rgba(232, 191, 122, 0.62)');
+              grad.addColorStop(0.55, 'rgba(200, 159, 94, 0.24)');
+              grad.addColorStop(1, 'rgba(11, 10, 9, 0)');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.moveTo(w * 0.15 + drift, 0);
+              ctx.lineTo(w * 0.85 + drift, 0);
+              ctx.lineTo(w * 1.1, h);
+              ctx.lineTo(-w * 0.1, h);
+              ctx.closePath();
+              ctx.fill();
+              break;
+            }
+            case 'monolith': {
+              const glowY = h * 0.45 + Math.sin(t * 0.9) * 18;
+              const rad = ctx.createRadialGradient(w * 0.5, glowY, 4, w * 0.5, glowY, Math.max(w * 1.5, 130));
+              rad.addColorStop(0, 'rgba(235, 196, 128, 0.68)');
+              rad.addColorStop(0.6, 'rgba(200, 159, 94, 0.22)');
+              rad.addColorStop(1, 'rgba(11, 10, 9, 0)');
+              ctx.fillStyle = rad;
+              ctx.fillRect(0, 0, w, h);
+              ctx.fillStyle = 'rgba(11, 10, 9, 0.72)';
+              ctx.fillRect(w * 0.28, h * 0.26, w * 0.44, h * 0.48);
+              ctx.strokeStyle = 'rgba(232, 191, 122, 0.65)';
+              ctx.lineWidth = 1.2;
+              ctx.strokeRect(w * 0.28, h * 0.26, w * 0.44, h * 0.48);
+              break;
+            }
+            case 'gridHorizon': {
+              const horizonY = h * 0.54;
+              const horizonGlow = ctx.createLinearGradient(0, horizonY - 80, 0, horizonY + 80);
+              horizonGlow.addColorStop(0, 'rgba(200, 159, 94, 0)');
+              horizonGlow.addColorStop(0.5, 'rgba(232, 191, 122, 0.32)');
+              horizonGlow.addColorStop(1, 'rgba(200, 159, 94, 0)');
+              ctx.fillStyle = horizonGlow;
+              ctx.fillRect(0, horizonY - 80, w, 160);
+
+              ctx.strokeStyle = 'rgba(232, 191, 122, 0.52)';
+              ctx.lineWidth = 1.2;
+              for (let r = 0; r < 10; r++) {
+                const progress = ((r / 10 + t * 0.22) % 1);
+                const y = horizonY + Math.pow(progress, 2.2) * (h - horizonY);
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+              }
+              ctx.strokeStyle = 'rgba(240, 236, 228, 0.34)';
+              ctx.beginPath();
+              ctx.moveTo(w * 0.5, horizonY);
+              ctx.lineTo(0, h);
+              ctx.moveTo(w * 0.5, horizonY);
+              ctx.lineTo(w, h);
+              ctx.stroke();
+              break;
+            }
+            case 'rainStreaks': {
+              ctx.strokeStyle = 'rgba(240, 236, 228, 0.52)';
+              ctx.lineWidth = 1.25;
+              for (let k = 0; k < 16; k++) {
+                const x = ((k * 37) % Math.max(w, 20));
+                const y = ((t * 220 + k * 93) % (h + 80)) - 40;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x - 6, y + 42);
+                ctx.stroke();
+              }
+              break;
+            }
+            case 'eclipse': {
+              const cx = w * 0.5;
+              const cy = h * 0.44;
+              const radius = Math.min(w * 0.34, 48);
+              const halo = ctx.createRadialGradient(cx, cy, radius * 0.7, cx, cy, radius * 3.1);
+              halo.addColorStop(0, 'rgba(242, 206, 142, 0.78)');
+              halo.addColorStop(0.5, 'rgba(200, 159, 94, 0.28)');
+              halo.addColorStop(1, 'rgba(11, 10, 9, 0)');
+              ctx.fillStyle = halo;
+              ctx.fillRect(0, 0, w, h);
+              ctx.fillStyle = '#0B0A09';
+              ctx.beginPath();
+              ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+              ctx.fill();
+              break;
+            }
+            case 'embers': {
+              for (let p = 0; p < 22; p++) {
+                const x = (Math.sin(t * 0.9 + p * 1.7) * 0.35 + 0.5) * w;
+                const y = h - (((t * 58 + p * 47) % (h + 40)) - 20);
+                const r = 1.3 + (p % 3) * 0.85;
+                ctx.fillStyle = p % 2 === 0 ? 'rgba(235, 196, 128, 0.92)' : 'rgba(240, 236, 228, 0.68)';
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              break;
+            }
+            case 'sonar': {
+              const cx = w * 0.5;
+              const cy = h * 0.5;
+              for (let ring = 0; ring < 4; ring++) {
+                const phase = (t * 0.35 + ring * 0.25) % 1;
+                const rad = phase * Math.max(w * 1.2, 160);
+                ctx.strokeStyle = `rgba(235, 196, 128, ${(1 - phase) * 0.75})`;
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+              break;
+            }
+            case 'prism': {
+              const shift = Math.sin(t * 1.1) * 28;
+              ctx.fillStyle = 'rgba(200, 159, 94, 0.14)';
+              ctx.strokeStyle = 'rgba(235, 196, 128, 0.68)';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(w * 0.5, h * 0.25 + shift);
+              ctx.lineTo(w * 0.85, h * 0.5);
+              ctx.lineTo(w * 0.5, h * 0.75 - shift);
+              ctx.lineTo(w * 0.15, h * 0.5);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              break;
+            }
+            case 'beacon':
+            default: {
+              const pulse = 0.52 + Math.sin(t * 2.2) * 0.2;
+              const beam = ctx.createLinearGradient(0, h * 0.12, 0, h * 0.88);
+              beam.addColorStop(0, 'rgba(232, 191, 122, 0)');
+              beam.addColorStop(0.5, `rgba(232, 191, 122, ${pulse})`);
+              beam.addColorStop(1, 'rgba(232, 191, 122, 0)');
+              ctx.fillStyle = beam;
+              ctx.fillRect(w * 0.38, h * 0.12, w * 0.24, h * 0.76);
+              break;
+            }
+          }
+        },
+
+        startLoop() {
+          const tick = (now) => {
+            const elapsed = (now - this.startTime) / 1000;
+            for (let i = 0; i < this.slots.length; i++) {
+              const slot = this.slots[i];
+              if (slot.isVisible && slot.canvas) {
+                this.drawFallbackScene(slot, elapsed + i * 0.7);
+              }
+            }
+            this.rafId = requestAnimationFrame(tick);
+          };
+          this.rafId = requestAnimationFrame(tick);
+        },
+      };
+
+      /* ----------------------------------------------------------------------
+         06. DÉCIMA DECIPHERING TITLE MODULE
+         Synchronizes the 10-beat A-B-B-A-A-C-C-D-D-C title reveal with the
+         cadence bar and harmonic background strings.
+         ---------------------------------------------------------------------- */
+      const DecimaDecipherModule = {
+        line1El: null,
+        line2El: null,
+        cadenceLetters: [],
+        replayTrigger: null,
+        charNodes: [],
+        beatTimers: [],
+        cycleIntervalId: null,
+        isAnimating: false,
+        autoPlay: false,
+
+        prepare() {
+          this.line1El = document.getElementById('decipher-line-1');
+          this.line2El = document.getElementById('decipher-line-2');
+          this.cadenceLetters = Array.from(document.querySelectorAll('#cadence-bar .cadence-letter'));
+          this.replayTrigger = document.getElementById('decipher-replay-trigger');
+
+          this.buildCharSpans();
+          this.autoPlay = this.shouldAutoPlayIntro();
+
+          if (this.autoPlay) {
+            this.setPreDecipherState();
+          } else {
+            this.setSettledState();
+          }
+
+          if (this.replayTrigger) {
+            this.replayTrigger.addEventListener('click', () => {
+              this.measureCharWidths();
+              this.play();
+            });
+            this.replayTrigger.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.measureCharWidths();
+                this.play();
               }
             });
-          }, INITIAL_PAUSE_MS + beat * BEAT_DURATION_MS);
-
-          beatTimers.push(timerId);
-        }
-
-        // Final settle state after the 10th beat
-        const finishTimer = setTimeout(() => {
-          setSettledState();
-        }, INITIAL_PAUSE_MS + 10 * BEAT_DURATION_MS + 450);
-        beatTimers.push(finishTimer);
-      }
-
-      // Allow on-demand replay via click or keyboard
-      if (replayTrigger) {
-        replayTrigger.addEventListener('click', () => {
-          measureCharWidths();
-          playDecipherSequence();
-        });
-        replayTrigger.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            measureCharWidths();
-            playDecipherSequence();
           }
-        });
-      }
+        },
 
-      // Check whether this is the visitor's first open in the current session
-      function shouldAutoPlayIntro() {
-        if (prefersReducedMotion) return false;
-        try {
-          if (sessionStorage.getItem(SESSION_KEY) === '1') {
-            return false;
+        start() {
+          this.measureCharWidths();
+          if (this.autoPlay) {
+            this.play();
+          } else {
+            this.setSettledState();
           }
-          sessionStorage.setItem(SESSION_KEY, '1');
-          return true;
-        } catch (err) {
-          return true;
-        }
-      }
+        },
+
+        buildCharSpans() {
+          if (!this.line1El || !this.line2El) return;
+          this.charNodes = [];
+
+          const populate = (el, text) => {
+            el.innerHTML = '';
+            Array.from(text).forEach((ch) => {
+              const span = document.createElement('span');
+              span.className = 'decipher-char is-resolved';
+              span.textContent = ch;
+              el.appendChild(span);
+              this.charNodes.push({ el: span, target: ch, resolved: true, beat: 0 });
+            });
+          };
+
+          populate(this.line1El, CONFIG.decima.line1);
+          populate(this.line2El, CONFIG.decima.line2);
+
+          const total = this.charNodes.length;
+          this.charNodes.forEach((node, idx) => {
+            node.beat = Math.min(9, Math.floor((idx / total) * 10));
+          });
+
+          this.measureCharWidths();
+        },
+
+        measureCharWidths() {
+          this.charNodes.forEach((node) => {
+            node.el.style.width = '';
+            node.el.textContent = node.target;
+          });
+          this.charNodes.forEach((node) => {
+            const w = node.el.getBoundingClientRect().width;
+            if (w > 0) node.el.style.width = `${w}px`;
+          });
+        },
+
+        clearTimers() {
+          this.beatTimers.forEach((id) => clearTimeout(id));
+          this.beatTimers = [];
+          if (this.cycleIntervalId !== null) {
+            clearInterval(this.cycleIntervalId);
+            this.cycleIntervalId = null;
+          }
+        },
+
+        setPreDecipherState() {
+          const scheme = CONFIG.decima.scheme;
+          this.charNodes.forEach((node, idx) => {
+            node.resolved = false;
+            node.el.textContent = scheme[idx % scheme.length];
+            node.el.classList.remove('is-resolved');
+            node.el.classList.add('is-cycling');
+          });
+          this.cadenceLetters.forEach((el) => el.classList.remove('is-active', 'is-past'));
+          ChordVideoSweepModule.clearAll();
+        },
+
+        setSettledState() {
+          this.clearTimers();
+          this.isAnimating = false;
+          this.charNodes.forEach((node) => {
+            node.resolved = true;
+            node.el.textContent = node.target;
+            node.el.classList.remove('is-cycling');
+            node.el.classList.add('is-resolved');
+          });
+          this.cadenceLetters.forEach((el) => {
+            el.classList.remove('is-active');
+            el.classList.add('is-past');
+          });
+          ChordVideoSweepModule.clearAll();
+        },
+
+        play() {
+          if (CONFIG.prefersReducedMotion || !this.charNodes.length) {
+            this.setSettledState();
+            return;
+          }
+
+          this.clearTimers();
+          this.isAnimating = true;
+          this.setPreDecipherState();
+
+          const { scheme, beatDurationMs, initialPauseMs, cycleIntervalMs, settleDelayMs } = CONFIG.decima;
+          let tick = 0;
+
+          this.cycleIntervalId = setInterval(() => {
+            tick++;
+            for (let i = 0; i < this.charNodes.length; i++) {
+              const node = this.charNodes[i];
+              if (!node.resolved) {
+                node.el.textContent = scheme[(tick + i) % scheme.length];
+              }
+            }
+          }, cycleIntervalMs);
+
+          for (let beat = 0; beat < 10; beat++) {
+            const timerId = setTimeout(() => {
+              this.cadenceLetters.forEach((el, idx) => {
+                el.classList.toggle('is-active', idx === beat);
+                el.classList.toggle('is-past', idx < beat);
+              });
+
+              const dir = beat % 2 === 0 ? 1 : -1;
+              const yPos = HarmonicCanvasModule.height * (0.42 + (beat % 3) * 0.08);
+              HarmonicCanvasModule.pluck(beat, dir * CONFIG.strings.beatImpulse, yPos);
+              ChordVideoSweepModule.activateBeat(beat);
+
+              this.charNodes.forEach((node) => {
+                if (node.beat === beat) {
+                  node.resolved = true;
+                  node.el.textContent = node.target;
+                  node.el.classList.remove('is-cycling');
+                  node.el.classList.add('is-resolved');
+                }
+              });
+            }, initialPauseMs + beat * beatDurationMs);
+
+            this.beatTimers.push(timerId);
+          }
+
+          const finishTimer = setTimeout(() => {
+            this.setSettledState();
+          }, initialPauseMs + 10 * beatDurationMs + settleDelayMs);
+          this.beatTimers.push(finishTimer);
+        },
+
+        shouldAutoPlayIntro() {
+          if (CONFIG.prefersReducedMotion) return false;
+          try {
+            if (sessionStorage.getItem(CONFIG.decima.sessionKey) === '1') return false;
+            sessionStorage.setItem(CONFIG.decima.sessionKey, '1');
+            return true;
+          } catch (err) {
+            return true;
+          }
+        },
+      };
 
       /* ----------------------------------------------------------------------
-         6. INITIALIZATION & RESIZE HANDLING
+         07. APPLICATION BOOTSTRAPPER
          ---------------------------------------------------------------------- */
-      buildCharSpans();
-      const autoPlay = shouldAutoPlayIntro();
-      if (autoPlay) {
-        setPreDecipherState();
-      } else {
-        setSettledState();
-      }
+      const App = {
+        resizeTimeout: null,
 
-      let resizeTimeout = null;
-      window.addEventListener('resize', () => {
-        initStrings();
-        if (prefersReducedMotion) drawStrings();
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-          if (!isAnimating) measureCharWidths();
-        }, 150);
-      });
+        init() {
+          try {
+            ProjectsModule.init();
+            ScrollRevealModule.init();
+            TeaserModalModule.init();
+            EmailCopyModule.init();
+            DecimaDecipherModule.prepare();
 
-      window.onload = function () {
-        initStrings();
-        animateStrings();
+            window.addEventListener('resize', () => {
+              HarmonicCanvasModule.resize();
+              clearTimeout(this.resizeTimeout);
+              this.resizeTimeout = setTimeout(() => {
+                if (!DecimaDecipherModule.isAnimating) {
+                  DecimaDecipherModule.measureCharWidths();
+                }
+              }, 150);
+            });
 
-        const startIntro = () => {
-          measureCharWidths();
-          if (autoPlay) {
-            playDecipherSequence();
-          } else {
-            setSettledState();
+            window.addEventListener('load', () => {
+              HarmonicCanvasModule.init();
+              ChordVideoSweepModule.init();
+              this.startAfterFonts();
+            });
+          } catch (err) {
+            console.error('Décima Interactive initialization error:', err);
           }
-        };
+        },
 
-        if (document.fonts && document.fonts.ready) {
-          let started = false;
-          const safeStart = () => {
-            if (started) return;
-            started = true;
-            startIntro();
-          };
-          document.fonts.ready.then(safeStart).catch(safeStart);
-          setTimeout(safeStart, 300);
-        } else {
-          startIntro();
-        }
+        startAfterFonts() {
+          if (document.fonts && document.fonts.ready) {
+            let started = false;
+            const safeStart = () => {
+              if (started) return;
+              started = true;
+              DecimaDecipherModule.start();
+            };
+            document.fonts.ready.then(safeStart).catch(safeStart);
+            setTimeout(safeStart, 300);
+          } else {
+            DecimaDecipherModule.start();
+          }
+        },
       };
+
+      App.init();
     })();
   </script>
 </body>
