@@ -306,23 +306,37 @@
           <line x1="6" y1="2" x2="6" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/>
           <line x1="10" y1="2" x2="10" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.75"/>
           <line x1="14" y1="4" x2="14" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
-          <line x1="20" y1="1" x2="20" y2="15" stroke="currentColor" stroke-width="1.2" stroke-opacity="1"/>
-          <line x1="24" y1="4" x2="24" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
-          <line x1="28" y1="4" x2="28" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
-          <line x1="32" y1="2" x2="32" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.8"/>
-          <line x1="36" y1="2" x2="36" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.8"/>
-          <line x1="39" y1="5" x2="39" y2="11" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+          <line x1="18" y1="4" x2="18" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+          <line x1="22" y1="1" x2="22" y2="15" stroke="currentColor" stroke-width="1.2" stroke-opacity="1"/>
+          <line x1="26" y1="4" x2="26" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
+          <line x1="30" y1="2" x2="30" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.85"/>
+          <line x1="34" y1="2" x2="34" y2="14" stroke="currentColor" stroke-width="1" stroke-opacity="0.85"/>
+          <line x1="38" y1="4" x2="38" y2="12" stroke="currentColor" stroke-width="1" stroke-opacity="0.55"/>
         </svg>
-        <span class="font-mono text-[11px] tracking-[0.26em] uppercase text-[#F0ECE4] group-hover:text-[#C89F5E] transition-colors">
+        <span class="font-serif text-lg tracking-[0.22em] uppercase text-[#F0ECE4] group-hover:text-[#C89F5E] transition-colors">
           Décima
         </span>
       </a>
 
-      <!-- Minimal Navigation Links -->
-      <div class="flex items-center gap-6 sm:gap-8 font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E877D]">
-        <a href="#games" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Games</a>
-        <a href="#studio" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Studio</a>
-        <a href="#contact" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Contact</a>
+      <!-- Minimal Navigation Links + Language Switcher -->
+      <div class="flex items-center gap-4 sm:gap-7 font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E877D]">
+        <a href="#games" data-i18n="nav.games" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Games</a>
+        <a href="#studio" data-i18n="nav.studio" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Studio</a>
+        <a href="#contact" data-i18n="nav.contact" class="link-underline py-1 hover:text-[#F0ECE4] transition-colors">Contact</a>
+
+        <!-- EN (US) / ES (PR) Language Toggle -->
+        <div role="group" aria-label="Language switcher"
+          class="flex items-center gap-1 pl-3 sm:pl-4 border-l border-[var(--hairline)] text-[10px] tracking-[0.18em]">
+          <button type="button" data-lang-btn="en-US" aria-pressed="true"
+            class="lang-btn px-1.5 py-0.5 rounded transition-colors text-[#C89F5E] hover:text-[#F0ECE4] focus:outline-none">
+            EN
+          </button>
+          <span class="text-[#8E877D]/35" aria-hidden="true">/</span>
+          <button type="button" data-lang-btn="es-PR" aria-pressed="false"
+            class="lang-btn px-1.5 py-0.5 rounded transition-colors text-[#8E877D] hover:text-[#F0ECE4] focus:outline-none">
+            ES
+          </button>
+        </div>
       </div>
     </nav>
   </header>
@@ -330,13 +344,13 @@
   <main>
 
     <!-- ======================================================================
-         2. FULL-BLEED HERO WITH 10-STRING HARMONIC CANVAS & DECIPHERING TITLE
+         2. FULL-BLEED HERO WITH 6-STRING HARMONIC CANVAS & DECIPHERING TITLE
          ====================================================================== -->
     <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 pt-20 pb-16 overflow-hidden">
-      <!-- Chord-to-Chord Project Video Sweep Layer (Sits directly behind the 10 chords) -->
+      <!-- Chord-to-Chord Project Video Sweep Layer (Sits directly behind the 6 chords) -->
       <div id="chord-video-sweep" class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
 
-      <!-- Interactive 10-String Harmonic Canvas -->
+      <!-- Interactive 6-String Harmonic Canvas -->
       <canvas id="strings-canvas" class="absolute inset-0 z-[1] w-full h-full pointer-events-none" aria-hidden="true"></canvas>
 
       <!-- Subtle Radial Vignette for Editorial Contrast (Softened so outer video sweeps stay vivid) -->
@@ -344,13 +358,14 @@
 
       <!-- Centered Hero Content -->
       <div class="relative z-10 text-center max-w-4xl mx-auto">
-        <!-- Studio Location & Discipline Eyebrow -->
-        <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#8E877D] mb-8 sm:mb-10">
-          Independent Video Game Studio &mdash; Puerto Rico
+        <!-- Studio Discipline Eyebrow -->
+        <p data-i18n="hero.eyebrow" class="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#8E877D] mb-8 sm:mb-10">
+          Independent Video Game Studio
         </p>
 
         <!-- Clickable Fused Deciphering Title & Décima Cadence Bar -->
         <div id="decipher-replay-trigger" role="button" tabindex="0"
+          data-i18n-aria="hero.replayAria"
           aria-label="Décima Interactive. Click to replay the décima deciphering sequence."
           class="replay-trigger group focus:outline-none">
           <h1 class="font-serif font-light tracking-[0.14em] uppercase leading-[1.04] select-none drop-shadow-[0_4px_24px_rgba(11,10,9,0.85)]">
@@ -374,7 +389,7 @@
           </div>
 
           <!-- Whisper-Quiet Replay Hint -->
-          <p class="replay-hint font-mono text-[9px] tracking-[0.24em] uppercase text-[#8E877D] opacity-0 transition-opacity duration-300 mt-3">
+          <p data-i18n="hero.replayHint" class="replay-hint font-mono text-[9px] tracking-[0.24em] uppercase text-[#8E877D] opacity-0 transition-opacity duration-300 mt-3">
             Click to replay cadence
           </p>
         </div>
@@ -383,14 +398,14 @@
         <a href="#games"
           class="mt-10 sm:mt-12 inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[var(--hairline)] bg-[#12100E]/75 hover:border-[var(--hairline-gold)] transition-colors">
           <span class="status-dot w-1.5 h-1.5 rounded-full bg-[#C89F5E]" aria-hidden="true"></span>
-          <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/85">
+          <span data-i18n="hero.status" class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/85">
             Now in Production &middot; Project 01
           </span>
         </a>
       </div>
 
       <!-- Subtle Bottom Scroll Cue -->
-      <a href="#games"
+      <a href="#games" data-i18n-html="hero.scrollCue"
         class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 font-mono text-[10px] tracking-[0.24em] uppercase text-[#8E877D] hover:text-[#C89F5E] transition-colors py-2 px-3">
         Explore Games &#8595;
       </a>
@@ -405,9 +420,9 @@
       <!-- Section Index -->
       <div class="reveal mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
-          <span class="text-[#C89F5E]">01</span> / Games
+          <span class="text-[#C89F5E]">01</span> / <span data-i18n="games.index">Games</span>
         </p>
-        <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8E877D]/75">
+        <p data-i18n="games.subnote" class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8E877D]/75">
           Each title carries its own dedicated channels
         </p>
       </div>
@@ -423,7 +438,7 @@
       <!-- Section Index -->
       <div class="reveal mb-14">
         <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
-          <span class="text-[#C89F5E]">02</span> / Studio
+          <span class="text-[#C89F5E]">02</span> / <span data-i18n="studio.index">Studio</span>
         </p>
       </div>
 
@@ -431,23 +446,23 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
         <!-- Left Column: Genre-Agnostic Studio Philosophy -->
         <div class="reveal md:col-span-7">
-          <h2 class="font-serif font-light text-3xl sm:text-5xl text-[#F0ECE4] leading-[1.2] mb-7">
+          <h2 data-i18n="studio.heading" class="font-serif font-light text-3xl sm:text-5xl text-[#F0ECE4] leading-[1.2] mb-7">
             Independent games, unbound by genre or convention.
           </h2>
-          <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.9] mb-5">
+          <p data-i18n="studio.p1" class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.9] mb-5">
             Décima Interactive is an independent game studio founded in Puerto Rico. We design original interactive experiences driven by deliberate mechanics, evocative worlds, and focused craftsmanship&mdash;exploring whatever genre or mood best serves the idea.
           </p>
-          <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.9]">
+          <p data-i18n="studio.p2" class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.9]">
             Whether quiet and atmospheric or fast and kinetic, every project is built from the ground up to leave a lasting impression long after the credits roll.
           </p>
         </div>
 
         <!-- Right Column: On the Name Card + 10-Tick Geometric Mark -->
         <div class="reveal md:col-span-5 modern-card rounded-2xl p-7 sm:p-8">
-          <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#C89F5E] mb-4">
+          <p data-i18n="studio.nameLabel" class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#C89F5E] mb-4">
             On the Name
           </p>
-          <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.85] mb-8">
+          <p data-i18n-html="studio.nameBody" class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.85] mb-8">
             Our name pays homage to the Puerto Rican <em class="font-serif italic text-[#F0ECE4] text-lg">décima</em>&mdash;a ten-line poetic tradition of structure and improvisation. It serves as our cultural root rather than a creative boundary.
           </p>
 
@@ -480,26 +495,26 @@
       <!-- Modern 3-Card Game Development Disciplines Grid -->
       <div class="reveal mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div class="modern-card modern-card-interactive rounded-xl p-6 sm:p-7">
-          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
+          <p data-i18n="studio.pillar1Title" class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
             01 / Gameplay &amp; Systems
           </p>
-          <p class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
+          <p data-i18n="studio.pillar1Body" class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
             Deliberate, responsive mechanics engineered to reward curiosity and player agency.
           </p>
         </div>
         <div class="modern-card modern-card-interactive rounded-xl p-6 sm:p-7">
-          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
+          <p data-i18n="studio.pillar2Title" class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
             02 / Worlds &amp; Atmosphere
           </p>
-          <p class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
+          <p data-i18n="studio.pillar2Body" class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
             Distinct visual direction and environmental storytelling tailored to each game&rsquo;s tone.
           </p>
         </div>
         <div class="modern-card modern-card-interactive rounded-xl p-6 sm:p-7">
-          <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
+          <p data-i18n="studio.pillar3Title" class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E] mb-3">
             03 / Sound &amp; Cadence
           </p>
-          <p class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
+          <p data-i18n="studio.pillar3Body" class="font-sans font-light text-sm text-[#8E877D] leading-relaxed">
             Rhythmic pacing and evocative audio design that anchor every moment of play.
           </p>
         </div>
@@ -513,42 +528,42 @@
       <!-- Section Index -->
       <div class="reveal mb-14">
         <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-[#8E877D]">
-          <span class="text-[#C89F5E]">03</span> / Contact
+          <span class="text-[#C89F5E]">03</span> / <span data-i18n="contact.index">Contact</span>
         </p>
       </div>
 
       <!-- Modern Contact Card: Large Clean Serif Email + Inline Copy Confirmation -->
       <div class="reveal modern-card rounded-2xl p-7 sm:p-10 mb-10">
         <div class="flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-6">
-          <button id="copy-email-btn" type="button" title="Click to copy email address"
+          <button id="copy-email-btn" type="button" data-i18n-title="contact.copyTitle" title="Click to copy email address"
             class="text-left font-serif font-light text-3xl sm:text-5xl md:text-6xl text-[#F0ECE4] hover:text-[#C89F5E] transition-colors break-all focus:outline-none">
             <span id="studio-email">contact@decimainteractive.com</span>
           </button>
 
-          <span id="copy-status" role="status" aria-live="polite"
+          <span id="copy-status" data-i18n="contact.copied" role="status" aria-live="polite"
             class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#C89F5E] opacity-0 transition-opacity duration-300 shrink-0">
             Copied
           </span>
         </div>
 
-        <p class="font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D] mt-4">
+        <p data-i18n="contact.inquiries" class="font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D] mt-4">
           Publishing, press &amp; general inquiries &mdash; click address to copy
         </p>
       </div>
 
       <!-- Studio-Wide Channels Label -->
       <div class="reveal mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E]">
+        <p data-i18n="contact.channelsLabel" class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E]">
           Studio Channels
         </p>
-        <p class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8E877D]/75">
+        <p data-i18n="contact.channelsSub" class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8E877D]/75">
           News &amp; updates across all Décima Interactive projects
         </p>
       </div>
 
       <!-- Studio-Wide Social & Storefront Grid (Populated from CONFIG.studioChannels) -->
       <div id="studio-channels-grid"
-        class="reveal grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D]">
+        class="reveal grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#8E877D]">
       </div>
     </section>
 
@@ -559,7 +574,7 @@
        ======================================================================== -->
   <footer class="max-w-5xl mx-auto px-6 sm:px-10 py-10 border-t border-[var(--hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E877D]">
     <p>&copy; 2026 Décima Interactive &mdash; Corozal, Puerto Rico</p>
-    <a href="#hero" class="hover:text-[#C89F5E] transition-colors">Back to Top &#8593;</a>
+    <a href="#hero" data-i18n-html="footer.backToTop" class="hover:text-[#C89F5E] transition-colors">Back to Top &#8593;</a>
   </footer>
 
   <!-- ========================================================================
@@ -573,7 +588,7 @@
         <p id="modal-title" class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#C89F5E]">
           Project 01 &mdash; Teaser Preview
         </p>
-        <button id="close-teaser-btn" type="button" aria-label="Close teaser modal"
+        <button id="close-teaser-btn" type="button" data-i18n-html="modal.close" aria-label="Close teaser modal"
           class="font-mono text-xs tracking-[0.18em] uppercase text-[#8E877D] hover:text-[#F0ECE4] transition-colors px-2 py-1 focus:outline-none">
           Close &times;
         </button>
@@ -618,66 +633,202 @@
           window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ),
 
+        // Localization dictionary: English (US) and Spanish (Puerto Rico)
+        i18n: {
+          storageKey: 'decima_lang',
+          defaultLocale: 'en-US',
+          supported: ['en-US', 'es-PR'],
+          strings: {
+            'en-US': {
+              meta: {
+                title: 'Décima Interactive — Independent Video Game Studio',
+                description:
+                  'Décima Interactive is an independent video game studio based in Corozal, Puerto Rico, crafting original interactive worlds.',
+              },
+              nav: { games: 'Games', studio: 'Studio', contact: 'Contact' },
+              hero: {
+                eyebrow: 'Independent Video Game Studio',
+                replayAria: 'Décima Interactive. Click to replay the décima deciphering sequence.',
+                replayHint: 'Click to replay cadence',
+                status: 'Now in Production · Project 01',
+                scrollCue: 'Explore Games &#8595;',
+              },
+              games: {
+                index: 'Games',
+                subnote: 'Each title carries its own dedicated channels',
+                previewTeaser: 'Preview Teaser',
+                watchTeaser: 'Watch Teaser &#8599;',
+                platformsLabel: 'Platforms',
+                stageLabel: 'Stage',
+                releaseLabel: 'Release',
+                channelsLabel: 'Project Channels',
+                channelsSub: 'Official profiles for this title',
+              },
+              studio: {
+                index: 'Studio',
+                heading: 'Independent games, unbound by genre or convention.',
+                p1: 'Décima Interactive is an independent game studio founded in Puerto Rico. We design original interactive experiences driven by deliberate mechanics, evocative worlds, and focused craftsmanship—exploring whatever genre or mood best serves the idea.',
+                p2: 'Whether quiet and atmospheric or fast and kinetic, every project is built from the ground up to leave a lasting impression long after the credits roll.',
+                nameLabel: 'On the Name',
+                nameBody:
+                  'Our name pays homage to the Puerto Rican <em class="font-serif italic text-[#F0ECE4] text-lg">décima</em>&mdash;a ten-line poetic tradition of structure and improvisation. It serves as our cultural root rather than a creative boundary.',
+                pillar1Title: '01 / Gameplay & Systems',
+                pillar1Body: 'Deliberate, responsive mechanics engineered to reward curiosity and player agency.',
+                pillar2Title: '02 / Worlds & Atmosphere',
+                pillar2Body: 'Distinct visual direction and environmental storytelling tailored to each game’s tone.',
+                pillar3Title: '03 / Sound & Cadence',
+                pillar3Body: 'Rhythmic pacing and evocative audio design that anchor every moment of play.',
+              },
+              contact: {
+                index: 'Contact',
+                copyTitle: 'Click to copy email address',
+                copied: 'Copied',
+                inquiries: 'Publishing, press & general inquiries — click address to copy',
+                channelsLabel: 'Studio Channels',
+                channelsSub: 'News & updates across all Décima Interactive projects',
+              },
+              footer: {
+                backToTop: 'Back to Top &#8593;',
+              },
+              modal: {
+                close: 'Close &times;',
+              },
+            },
+            'es-PR': {
+              meta: {
+                title: 'Décima Interactive — Estudio Independiente de Videojuegos',
+                description:
+                  'Décima Interactive es un estudio independiente de videojuegos en Corozal, Puerto Rico, dedicado a crear mundos interactivos originales.',
+              },
+              nav: { games: 'Juegos', studio: 'Estudio', contact: 'Contacto' },
+              hero: {
+                eyebrow: 'Estudio Independiente de Videojuegos',
+                replayAria: 'Décima Interactive. Haz clic para repetir la secuencia de descifrado de la décima.',
+                replayHint: 'Haz clic para repetir la cadencia',
+                status: 'En Producción · Proyecto 01',
+                scrollCue: 'Explorar Juegos &#8595;',
+              },
+              games: {
+                index: 'Juegos',
+                subnote: 'Cada título cuenta con sus propios canales',
+                previewTeaser: 'Ver Avance',
+                watchTeaser: 'Ver Avance &#8599;',
+                platformsLabel: 'Plataformas',
+                stageLabel: 'Etapa',
+                releaseLabel: 'Lanzamiento',
+                channelsLabel: 'Canales del Proyecto',
+                channelsSub: 'Perfiles oficiales de este título',
+              },
+              studio: {
+                index: 'Estudio',
+                heading: 'Videojuegos independientes, sin límites de género ni convención.',
+                p1: 'Décima Interactive es un estudio independiente de videojuegos fundado en Puerto Rico. Diseñamos experiencias interactivas originales impulsadas por mecánicas precisas, mundos evocadores y un oficio enfocado—explorando el género o la atmósfera que mejor sirva a cada idea.',
+                p2: 'Ya sea sereno y atmosférico o veloz y cinético, cada proyecto se construye desde cero para dejar una huella duradera mucho después de los créditos finales.',
+                nameLabel: 'Sobre el Nombre',
+                nameBody:
+                  'Nuestro nombre rinde homenaje a la <em class="font-serif italic text-[#F0ECE4] text-lg">décima</em> puertorriqueña&mdash;una tradición poética de diez versos marcada por la estructura y la improvisación. Sirve como nuestra raíz cultural, más que como un límite creativo.',
+                pillar1Title: '01 / Jugabilidad y Sistemas',
+                pillar1Body: 'Mecánicas precisas y responsivas diseñadas para recompensar la curiosidad y la agencia del jugador.',
+                pillar2Title: '02 / Mundos y Atmósfera',
+                pillar2Body: 'Dirección visual distintiva y narrativa ambiental adaptada al tono de cada juego.',
+                pillar3Title: '03 / Sonido y Cadencia',
+                pillar3Body: 'Ritmo envolvente y diseño sonoro evocador que anclan cada momento de juego.',
+              },
+              contact: {
+                index: 'Contacto',
+                copyTitle: 'Haz clic para copiar el correo electrónico',
+                copied: 'Copiado',
+                inquiries: 'Publicación, prensa y consultas generales — haz clic en el correo para copiar',
+                channelsLabel: 'Canales del Estudio',
+                channelsSub: 'Noticias y actualizaciones de todos los proyectos de Décima Interactive',
+              },
+              footer: {
+                backToTop: 'Volver Arriba &#8593;',
+              },
+              modal: {
+                close: 'Cerrar &times;',
+              },
+            },
+          },
+        },
+
         // Studio-wide umbrella profiles (posts about every project & studio news)
         studioChannels: [
           { label: 'Steam', url: 'https://store.steampowered.com/' },
-          { label: 'itch.io', url: 'https://itch.io/' },
-          { label: 'YouTube', url: 'https://youtube.com/' },
-          { label: 'X', url: 'https://x.com/' },
           { label: 'Instagram', url: 'https://instagram.com/' },
+          { label: 'X', url: 'https://x.com/' },
           { label: 'TikTok', url: 'https://tiktok.com/' },
-          { label: 'Discord', url: 'https://discord.com/' },
         ],
 
-        // Individual game projects — each with its own dedicated storefront & social profiles.
+        // Individual game projects — each with localized en-US / es-PR copy and dedicated channels.
         // To add Project 02, duplicate the object below and update its fields & channels.
         projects: [
           {
             id: 'project-01',
-            telemetry: 'PRJ_01 // PRE-ALPHA',
-            eyebrow: 'In Development · Original IP',
-            title: 'Project 01 — Unannounced Title',
-            description:
-              'Our debut interactive title, currently in active development. An original world built around atmosphere, tactile systems, and player discovery.',
+            telemetry: {
+              'en-US': 'PRJ_01 // PRE-ALPHA',
+              'es-PR': 'PRJ_01 // PRE-ALFA',
+            },
+            eyebrow: {
+              'en-US': 'In Development · Original IP',
+              'es-PR': 'En Desarrollo · Propiedad Original',
+            },
+            title: {
+              'en-US': 'Project 01 — Unannounced Title',
+              'es-PR': 'Proyecto 01 — Título Por Anunciar',
+            },
+            description: {
+              'en-US':
+                'Our debut interactive title, currently in active development. An original world built around atmosphere, tactile systems, and player discovery.',
+              'es-PR':
+                'Nuestro título interactivo debut, actualmente en desarrollo activo. Un mundo original construido en torno a la atmósfera, mecánicas táctiles y el descubrimiento del jugador.',
+            },
             specs: {
-              platforms: 'PC & Consoles',
-              stage: 'Pre-Production',
-              release: 'TBA',
+              platforms: { 'en-US': 'PC & Consoles', 'es-PR': 'PC y Consolas' },
+              stage: { 'en-US': 'Pre-Production', 'es-PR': 'Preproducción' },
+              release: { 'en-US': 'TBA', 'es-PR': 'Por Anunciar' },
             },
             teaser: {
-              modalTitle: 'Project 01 — Teaser Preview',
-              statusLabel: 'In Production',
-              headline: 'Reveal Trailer Coming Soon',
-              copy: 'Footage from Project 01 is currently under wraps. Follow its dedicated channels for the first gameplay look and development updates.',
+              modalTitle: {
+                'en-US': 'Project 01 — Teaser Preview',
+                'es-PR': 'Proyecto 01 — Avance',
+              },
+              statusLabel: {
+                'en-US': 'In Production',
+                'es-PR': 'En Producción',
+              },
+              headline: {
+                'en-US': 'Reveal Trailer Coming Soon',
+                'es-PR': 'Tráiler de Revelación Muy Pronto',
+              },
+              copy: {
+                'en-US':
+                  'Footage from Project 01 is currently under wraps. Follow its dedicated channels for the first gameplay look and development updates.',
+                'es-PR':
+                  'El material de Proyecto 01 aún se mantiene bajo reserva. Sigue sus canales dedicados para ver el primer vistazo de jugabilidad y actualizaciones de desarrollo.',
+              },
               // Paste a YouTube embed URL here when ready (e.g. "https://www.youtube.com/embed/VIDEO_ID")
               embedUrl: '',
             },
             // Dedicated social & storefront accounts specifically for Project 01
             channels: [
               { label: 'Steam', url: 'https://store.steampowered.com/' },
-              { label: 'itch.io', url: 'https://itch.io/' },
-              { label: 'YouTube', url: 'https://youtube.com/' },
-              { label: 'X', url: 'https://x.com/' },
               { label: 'Instagram', url: 'https://instagram.com/' },
+              { label: 'X', url: 'https://x.com/' },
               { label: 'TikTok', url: 'https://tiktok.com/' },
-              { label: 'Discord', url: 'https://discord.com/' },
             ],
           },
         ],
 
-        // 9 video corridors positioned between the 10 vertical chords (chord i -> chord i+1).
+        // 5 wide video corridors positioned between the 6 vertical chords (chord i -> chord i+1).
         // Drop your own muted .mp4 / .webm clips into `videoUrl` (e.g. "assets/clips/prj01-a.mp4").
         // When `videoUrl` is empty, an atmospheric procedural game-preview motion scene plays instead.
         heroSweepClips: [
-          { project: 'PRJ 01', label: '01 · Light', videoUrl: '', fallbackScene: 'lightShaft' },
-          { project: 'PRJ 01', label: '02 · Monolith', videoUrl: '', fallbackScene: 'monolith' },
-          { project: 'PRJ 01', label: '03 · Horizon', videoUrl: '', fallbackScene: 'gridHorizon' },
-          { project: 'PRJ 01', label: '04 · Rain', videoUrl: '', fallbackScene: 'rainStreaks' },
-          { project: 'PRJ 01', label: '05 · Eclipse', videoUrl: '', fallbackScene: 'eclipse' },
-          { project: 'PRJ 01', label: '06 · Embers', videoUrl: '', fallbackScene: 'embers' },
-          { project: 'PRJ 01', label: '07 · Pulse', videoUrl: '', fallbackScene: 'sonar' },
-          { project: 'PRJ 01', label: '08 · Prism', videoUrl: '', fallbackScene: 'prism' },
-          { project: 'PRJ 01', label: '09 · Beacon', videoUrl: '', fallbackScene: 'beacon' },
+          { project: 'PRJ 01', label: { 'en-US': '01 · Light', 'es-PR': '01 · Luz' }, videoUrl: '', fallbackScene: 'lightShaft' },
+          { project: 'PRJ 01', label: { 'en-US': '02 · Monolith', 'es-PR': '02 · Monolito' }, videoUrl: '', fallbackScene: 'monolith' },
+          { project: 'PRJ 01', label: { 'en-US': '03 · Horizon', 'es-PR': '03 · Horizonte' }, videoUrl: '', fallbackScene: 'gridHorizon' },
+          { project: 'PRJ 01', label: { 'en-US': '04 · Eclipse', 'es-PR': '04 · Eclipse' }, videoUrl: '', fallbackScene: 'eclipse' },
+          { project: 'PRJ 01', label: { 'en-US': '05 · Embers', 'es-PR': '05 · Brasas' }, videoUrl: '', fallbackScene: 'embers' },
         ],
 
         decima: {
@@ -692,12 +843,105 @@
         },
 
         strings: {
-          count: 10,
+          count: 6,
           stiffness: 0.085,
           damping: 0.92,
-          baseAlpha: 0.055,
+          baseAlpha: 0.06,
           pointerImpulse: 4.2,
           beatImpulse: 5.8,
+        },
+      };
+
+      /* ----------------------------------------------------------------------
+         00B. LOCALIZATION MODULE (en-US & es-PR)
+         Handles language detection, persistence, DOM text updates, and live
+         re-rendering of localized projects & video sweep captions.
+         ---------------------------------------------------------------------- */
+      const LocalizationModule = {
+        currentLocale: 'en-US',
+
+        init() {
+          this.currentLocale = this.detectInitialLocale();
+          this.bindToggleButtons();
+          this.applyLocale(this.currentLocale, false);
+        },
+
+        detectInitialLocale() {
+          try {
+            const saved = localStorage.getItem(CONFIG.i18n.storageKey);
+            if (saved && CONFIG.i18n.supported.includes(saved)) {
+              return saved;
+            }
+          } catch (err) {}
+
+          const browserLang = (navigator.language || '').toLowerCase();
+          if (browserLang.startsWith('es')) return 'es-PR';
+          return CONFIG.i18n.defaultLocale;
+        },
+
+        t(path) {
+          const dict = CONFIG.i18n.strings[this.currentLocale] || CONFIG.i18n.strings['en-US'];
+          const value = path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), dict);
+          if (value !== null) return value;
+          return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : ''), CONFIG.i18n.strings['en-US']);
+        },
+
+        pick(localizedObj) {
+          if (typeof localizedObj === 'string') return localizedObj;
+          if (!localizedObj) return '';
+          return localizedObj[this.currentLocale] || localizedObj['en-US'] || '';
+        },
+
+        bindToggleButtons() {
+          const buttons = document.querySelectorAll('[data-lang-btn]');
+          buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-lang-btn');
+              if (target && target !== this.currentLocale) {
+                this.applyLocale(target, true);
+              }
+            });
+          });
+        },
+
+        applyLocale(locale, isUserSwitch) {
+          if (!CONFIG.i18n.supported.includes(locale)) return;
+          this.currentLocale = locale;
+
+          try {
+            localStorage.setItem(CONFIG.i18n.storageKey, locale);
+          } catch (err) {}
+
+          document.documentElement.setAttribute('lang', locale);
+          document.title = this.t('meta.title');
+          const metaDesc = document.querySelector('meta[name="description"]');
+          if (metaDesc) metaDesc.setAttribute('content', this.t('meta.description'));
+
+          // Update active switcher button styling & ARIA state
+          document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+            const isActive = btn.getAttribute('data-lang-btn') === locale;
+            btn.setAttribute('aria-pressed', String(isActive));
+            btn.classList.toggle('text-[#C89F5E]', isActive);
+            btn.classList.toggle('text-[#8E877D]', !isActive);
+          });
+
+          // Update static DOM nodes
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            el.textContent = this.t(el.getAttribute('data-i18n'));
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+            el.innerHTML = this.t(el.getAttribute('data-i18n-html'));
+          });
+          document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+            el.setAttribute('aria-label', this.t(el.getAttribute('data-i18n-aria')));
+          });
+          document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+            el.setAttribute('title', this.t(el.getAttribute('data-i18n-title')));
+          });
+
+          // Re-render dynamic modules with the active locale
+          ProjectsModule.renderProjects(isUserSwitch);
+          ChordVideoSweepModule.updateCaptions();
         },
       };
 
@@ -708,7 +952,7 @@
          ---------------------------------------------------------------------- */
       const ProjectsModule = {
         init() {
-          this.renderProjects();
+          this.renderProjects(false);
           this.renderStudioChannels();
         },
 
@@ -735,26 +979,34 @@
               <line x1="600" y1="382" x2="990" y2="514" stroke="#F0ECE4" stroke-opacity="0.045" stroke-width="1"/>
               <line x1="600" y1="382" x2="440" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
               <line x1="600" y1="382" x2="760" y2="514" stroke="#C89F5E" stroke-opacity="0.08" stroke-width="1"/>
-              <rect x="528" y="106" width="144" height="276" fill="#0B0A09" fill-opacity="0.82" stroke="#F0ECE4" stroke-opacity="0.11" stroke-width="1"/>
-              <line x1="600" y1="106" x2="600" y2="382" stroke="#C89F5E" stroke-opacity="0.28" stroke-width="1"/>
-              <circle cx="600" cy="204" r="2.5" fill="#C89F5E" fill-opacity="0.8"/>
-              <ellipse cx="600" cy="382" rx="18" ry="3" fill="#C89F5E" fill-opacity="0.16"/>
-              <rect x="597.5" y="348" width="5" height="32" rx="2.5" fill="#F0ECE4" fill-opacity="0.65"/>
-              <circle cx="600" cy="342" r="2.8" fill="#F0ECE4" fill-opacity="0.7"/>
+              <rect x="562" y="138" width="76" height="244" fill="#0B0A09" stroke="#C89F5E" stroke-opacity="0.28" stroke-width="1"/>
+              <line x1="600" y1="138" x2="600" y2="382" stroke="#C89F5E" stroke-opacity="0.16" stroke-width="1"/>
+              <circle cx="600" cy="364" r="3" fill="#F0ECE4" fill-opacity="0.65"/>
+              <line x1="600" y1="367" x2="600" y2="381" stroke="#F0ECE4" stroke-opacity="0.65" stroke-width="1.5"/>
             </svg>
           `;
         },
 
-        renderProjects() {
+        renderProjects(preserveVisibility) {
           const container = document.getElementById('projects-container');
           if (!container) return;
 
+          const revealClass = preserveVisibility ? 'reveal is-visible' : 'reveal';
+
           container.innerHTML = CONFIG.projects.map((project) => {
+            const title = LocalizationModule.pick(project.title);
+            const telemetry = LocalizationModule.pick(project.telemetry);
+            const eyebrow = LocalizationModule.pick(project.eyebrow);
+            const description = LocalizationModule.pick(project.description);
+            const platforms = LocalizationModule.pick(project.specs.platforms);
+            const stage = LocalizationModule.pick(project.specs.stage);
+            const release = LocalizationModule.pick(project.specs.release);
+
             const channelLinks = (project.channels || [])
               .map(
                 (ch) => `
                   <a href="${ch.url}" target="_blank" rel="noopener noreferrer"
-                    aria-label="${project.title} on ${ch.label}"
+                    aria-label="${title} — ${ch.label}"
                     class="project-channel-pill rounded-lg px-3.5 py-2 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8E877D]">
                     <span>${ch.label}</span>
                     <span class="opacity-70">&#8599;</span>
@@ -764,10 +1016,10 @@
               .join('');
 
             return `
-              <article class="reveal modern-card rounded-2xl p-4 sm:p-6 md:p-8" data-project-id="${project.id}">
+              <article class="${revealClass} modern-card rounded-2xl p-4 sm:p-6 md:p-8" data-project-id="${project.id}">
                 <!-- Wide Interactive Game Viewport Banner -->
                 <div role="button" tabindex="0" data-open-teaser="${project.id}"
-                  aria-label="Open ${project.title} Teaser"
+                  aria-label="${LocalizationModule.t('games.previewTeaser')} — ${title}"
                   class="game-banner-trigger group relative w-full aspect-[21/9] min-h-[220px] bg-[#0E0C0A] border border-[var(--hairline)] rounded-xl overflow-hidden mb-8 sm:mb-10 cursor-pointer focus:outline-none focus:border-[#C89F5E]/60">
                   ${this.buildViewportSvg(project.id)}
 
@@ -777,10 +1029,10 @@
                   <span class="pointer-events-none absolute bottom-3.5 right-3.5 w-3 h-3 border-b border-r border-[#C89F5E]/45" aria-hidden="true"></span>
 
                   <div class="pointer-events-none absolute top-4 left-6 font-mono text-[9px] tracking-[0.22em] uppercase text-[#8E877D]/80">
-                    ${project.telemetry}
+                    ${telemetry}
                   </div>
                   <div class="pointer-events-none absolute bottom-4 right-6 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#F0ECE4]/75 group-hover:text-[#C89F5E] transition-colors">
-                    <span>Preview Teaser</span>
+                    <span>${LocalizationModule.t('games.previewTeaser')}</span>
                     <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-[#F0ECE4]/25 group-hover:border-[#C89F5E]/70 transition-colors text-[8px] pl-0.5">&#9654;</span>
                   </div>
                 </div>
@@ -789,35 +1041,35 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start px-1 sm:px-2">
                   <div class="md:col-span-5">
                     <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#C89F5E] mb-3">
-                      ${project.eyebrow}
+                      ${eyebrow}
                     </p>
                     <h2 class="font-serif font-light text-3xl sm:text-4xl text-[#F0ECE4] leading-snug mb-6">
-                      ${project.title}
+                      ${title}
                     </h2>
                     <button type="button" data-open-teaser="${project.id}"
                       class="link-underline font-mono text-[11px] tracking-[0.2em] uppercase text-[#F0ECE4] hover:text-[#C89F5E] transition-colors py-1 focus:outline-none">
-                      Watch Teaser &#8599;
+                      ${LocalizationModule.t('games.watchTeaser')}
                     </button>
                   </div>
 
                   <div class="md:col-span-7">
                     <p class="font-sans font-light text-sm sm:text-base text-[#8E877D] leading-[1.8] mb-7">
-                      ${project.description}
+                      ${description}
                     </p>
 
                     <!-- Crisp Game Spec Mini-Cards -->
                     <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
                       <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
-                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Platforms</dt>
-                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">${project.specs.platforms}</dd>
+                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">${LocalizationModule.t('games.platformsLabel')}</dt>
+                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">${platforms}</dd>
                       </div>
                       <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
-                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Stage</dt>
-                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">${project.specs.stage}</dd>
+                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">${LocalizationModule.t('games.stageLabel')}</dt>
+                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#F0ECE4]">${stage}</dd>
                       </div>
                       <div class="bg-[#0B0A09]/70 border border-[var(--hairline)] rounded-xl px-4 py-3.5">
-                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">Release</dt>
-                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#C89F5E]">${project.specs.release}</dd>
+                        <dt class="text-[9px] tracking-[0.2em] uppercase text-[#8E877D]/80 mb-1">${LocalizationModule.t('games.releaseLabel')}</dt>
+                        <dd class="text-[11px] tracking-[0.12em] uppercase text-[#C89F5E]">${release}</dd>
                       </div>
                     </dl>
                   </div>
@@ -827,10 +1079,10 @@
                 <div class="mt-8 pt-6 border-t border-[var(--hairline)] px-1 sm:px-2 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div class="shrink-0">
                     <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C89F5E]">
-                      Project Channels
+                      ${LocalizationModule.t('games.channelsLabel')}
                     </p>
                     <p class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#8E877D]/75 mt-0.5">
-                      Official profiles for this title
+                      ${LocalizationModule.t('games.channelsSub')}
                     </p>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
@@ -949,12 +1201,13 @@
           const project = CONFIG.projects.find((p) => p.id === projectId) || CONFIG.projects[0];
 
           if (project && project.teaser) {
-            if (this.titleEl) this.titleEl.textContent = project.teaser.modalTitle;
+            const modalTitle = LocalizationModule.pick(project.teaser.modalTitle);
+            if (this.titleEl) this.titleEl.textContent = modalTitle;
 
             if (project.teaser.embedUrl) {
               this.mediaContainer.innerHTML = `
                 <iframe class="w-full h-full" src="${project.teaser.embedUrl}"
-                  title="${project.teaser.modalTitle}" frameborder="0"
+                  title="${modalTitle}" frameborder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen></iframe>
               `;
@@ -963,9 +1216,9 @@
               const statusEl = document.getElementById('modal-status-label');
               const headlineEl = document.getElementById('modal-headline');
               const copyEl = document.getElementById('modal-copy');
-              if (statusEl) statusEl.textContent = project.teaser.statusLabel;
-              if (headlineEl) headlineEl.textContent = project.teaser.headline;
-              if (copyEl) copyEl.textContent = project.teaser.copy;
+              if (statusEl) statusEl.textContent = LocalizationModule.pick(project.teaser.statusLabel);
+              if (headlineEl) headlineEl.textContent = LocalizationModule.pick(project.teaser.headline);
+              if (copyEl) copyEl.textContent = LocalizationModule.pick(project.teaser.copy);
             }
           }
 
@@ -1073,7 +1326,7 @@
           this.canvas.height = Math.floor(this.height * dpr);
           this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          const margin = Math.max(this.width * 0.1, 28);
+          const margin = Math.max(this.width * 0.06, 16);
           const usableWidth = Math.max(this.width - margin * 2, 100);
           const step = usableWidth / (CONFIG.strings.count - 1);
 
@@ -1181,10 +1434,9 @@
 
       /* ----------------------------------------------------------------------
          05B. CHORD VIDEO SWEEP MODULE
-         Places 9 vertical video corridors precisely between the 10 hero chords
-         (chord i to chord i+1) and sweeps them in sync with the décima beats.
-         Supports real <video> files via CONFIG.heroSweepClips[i].videoUrl
-         with atmospheric procedural canvas previews as automatic fallbacks.
+         Places 5 wide vertical video corridors precisely between the 6 hero
+         chords (chord i to chord i+1) and sweeps them in sync with the 10
+         décima beats (2 beats per corridor for clear, legible motion).
          ---------------------------------------------------------------------- */
       const ChordVideoSweepModule = {
         container: null,
@@ -1227,11 +1479,12 @@
               slotEl.appendChild(canvasEl);
             }
 
+            let captionEl = null;
             if (clip && clip.label) {
-              const caption = document.createElement('span');
-              caption.className = 'chord-video-caption font-mono';
-              caption.textContent = clip.label;
-              slotEl.appendChild(caption);
+              captionEl = document.createElement('span');
+              captionEl.className = 'chord-video-caption font-mono';
+              captionEl.textContent = LocalizationModule.pick(clip.label);
+              slotEl.appendChild(captionEl);
             }
 
             this.container.appendChild(slotEl);
@@ -1240,6 +1493,8 @@
               video: videoEl,
               canvas: canvasEl,
               ctx,
+              captionEl,
+              clip,
               scene: clip ? clip.fallbackScene : 'lightShaft',
               width: 0,
               height: 0,
@@ -1272,34 +1527,44 @@
             slot.height = height;
 
             if (slot.canvas && slot.ctx) {
-              slot.canvas.width = Math.max(1, Math.floor(slotW * dpr));
-              slot.canvas.height = Math.max(1, Math.floor(height * dpr));
+              slot.canvas.width = Math.floor(slotW * dpr);
+              slot.canvas.height = Math.floor(height * dpr);
               slot.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
           }
         },
 
-        activateBeat(beat) {
-          if (CONFIG.prefersReducedMotion || !this.slots.length) return;
-          this.activeBeat = beat;
+        activateBeat(corridorIdx) {
+          if (CONFIG.prefersReducedMotion || corridorIdx < 0 || corridorIdx >= this.slots.length) return;
+          if (this.activeBeat === corridorIdx) return;
+          this.activeBeat = corridorIdx;
 
-          this.slots.forEach((slot, idx) => {
+          for (let i = 0; i < this.slots.length; i++) {
+            const slot = this.slots[i];
             clearTimeout(slot.glimpseTimer);
             slot.el.classList.remove('is-glimpse');
 
-            const isActive = idx === beat;
-            const isTrailing = idx === beat - 1;
+            if (i === corridorIdx) {
+              slot.el.classList.add('is-active');
+              slot.el.classList.remove('is-trailing');
+              slot.isVisible = true;
+              if (slot.video) slot.video.play().catch(() => {});
+            } else if (i === corridorIdx - 1) {
+              slot.el.classList.remove('is-active');
+              slot.el.classList.add('is-trailing');
+              slot.isVisible = true;
+            } else {
+              slot.el.classList.remove('is-active', 'is-trailing');
+              slot.isVisible = false;
+              if (slot.video) slot.video.pause();
+            }
+          }
+        },
 
-            slot.el.classList.toggle('is-active', isActive);
-            slot.el.classList.toggle('is-trailing', isTrailing);
-            slot.isVisible = isActive || isTrailing;
-
-            if (slot.video) {
-              if (slot.isVisible) {
-                slot.video.play().catch(() => {});
-              } else {
-                slot.video.pause();
-              }
+        updateCaptions() {
+          this.slots.forEach((slot) => {
+            if (slot.captionEl && slot.clip && slot.clip.label) {
+              slot.captionEl.textContent = LocalizationModule.pick(slot.clip.label);
             }
           });
         },
@@ -1671,10 +1936,15 @@
                 el.classList.toggle('is-past', idx < beat);
               });
 
+              // Map 10 décima beats across 5 wide video corridors (2 beats each)
+              // and pluck the left-to-right framing chords (0 -> 5) cleanly.
+              const corridorIdx = Math.floor(beat / 2);
+              const chordIdx = Math.min(CONFIG.strings.count - 1, corridorIdx + (beat % 2));
               const dir = beat % 2 === 0 ? 1 : -1;
               const yPos = HarmonicCanvasModule.height * (0.42 + (beat % 3) * 0.08);
-              HarmonicCanvasModule.pluck(beat, dir * CONFIG.strings.beatImpulse, yPos);
-              ChordVideoSweepModule.activateBeat(beat);
+
+              HarmonicCanvasModule.pluck(chordIdx, dir * CONFIG.strings.beatImpulse, yPos);
+              ChordVideoSweepModule.activateBeat(corridorIdx);
 
               this.charNodes.forEach((node) => {
                 if (node.beat === beat) {
@@ -1716,6 +1986,7 @@
         init() {
           try {
             ProjectsModule.init();
+            LocalizationModule.init();
             ScrollRevealModule.init();
             TeaserModalModule.init();
             EmailCopyModule.init();
