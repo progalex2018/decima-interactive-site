@@ -285,13 +285,8 @@
       .status-dot {
         animation: none;
       }
-      .chord-video-slot {
-        display: none;
-      }
       .modern-card,
-      .game-banner-trigger .banner-svg,
-      .decipher-char,
-      .cadence-letter {
+      .game-banner-trigger .banner-svg {
         transition: none;
       }
     }
@@ -861,14 +856,39 @@
         ],
 
         // 5 wide video corridors positioned between the 6 vertical chords (chord i -> chord i+1).
-        // Drop your own muted .mp4 / .webm clips into `videoUrl` (e.g. "assets/clips/prj01-a.mp4").
-        // When `videoUrl` is empty, an atmospheric procedural game-preview motion scene plays instead.
+        // Currently populated with royalty-free Pexels stock clips so you can preview real video motion.
+        // Replace `videoUrl` with your own muted .mp4 / .webm gameplay clips whenever ready.
         heroSweepClips: [
-          { project: 'PRJ 01', label: { 'en-US': '01 · Light', 'es-PR': '01 · Luz' }, videoUrl: '', fallbackScene: 'lightShaft' },
-          { project: 'PRJ 01', label: { 'en-US': '02 · Monolith', 'es-PR': '02 · Monolito' }, videoUrl: '', fallbackScene: 'monolith' },
-          { project: 'PRJ 01', label: { 'en-US': '03 · Horizon', 'es-PR': '03 · Horizonte' }, videoUrl: '', fallbackScene: 'gridHorizon' },
-          { project: 'PRJ 01', label: { 'en-US': '04 · Eclipse', 'es-PR': '04 · Eclipse' }, videoUrl: '', fallbackScene: 'eclipse' },
-          { project: 'PRJ 01', label: { 'en-US': '05 · Embers', 'es-PR': '05 · Brasas' }, videoUrl: '', fallbackScene: 'embers' },
+          {
+            project: 'PRJ 01',
+            label: { 'en-US': '01 · Pulse', 'es-PR': '01 · Pulso' },
+            videoUrl: 'https://videos.pexels.com/video-files/3129957/3129957-uhd_2560_1440_25fps.mp4',
+            fallbackScene: 'lightShaft',
+          },
+          {
+            project: 'PRJ 01',
+            label: { 'en-US': '02 · Drift', 'es-PR': '02 · Deriva' },
+            videoUrl: 'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
+            fallbackScene: 'monolith',
+          },
+          {
+            project: 'PRJ 01',
+            label: { 'en-US': '03 · Tide', 'es-PR': '03 · Marea' },
+            videoUrl: 'https://videos.pexels.com/video-files/13361171/13361171-hd_1920_1080_60fps.mp4',
+            fallbackScene: 'gridHorizon',
+          },
+          {
+            project: 'PRJ 01',
+            label: { 'en-US': '04 · Horizon', 'es-PR': '04 · Horizonte' },
+            videoUrl: 'https://videos.pexels.com/video-files/2169880/2169880-hd_1920_1080_30fps.mp4',
+            fallbackScene: 'eclipse',
+          },
+          {
+            project: 'PRJ 01',
+            label: { 'en-US': '05 · Dusk', 'es-PR': '05 · Ocaso' },
+            videoUrl: 'https://videos.pexels.com/video-files/1739010/1739010-hd_1920_1080_30fps.mp4',
+            fallbackScene: 'embers',
+          },
         ],
 
         decima: {
@@ -878,7 +898,7 @@
           beatDurationMs: 320,
           initialPauseMs: 280,
           cycleIntervalMs: 75,
-          settleDelayMs: 450,
+          settleDelayMs: 560,
           sessionKey: 'decima_intro_played',
         },
 
@@ -1420,101 +1440,135 @@
 
         init() {
           this.container = document.getElementById('chord-video-sweep');
-          if (!this.container || CONFIG.prefersReducedMotion) return;
+          if (!this.container) return;
 
           this.container.innerHTML = '';
           this.slots = [];
+          this.glimpseTimers = [];
 
           CONFIG.heroSweepClips.forEach((clip, idx) => {
             const slotEl = document.createElement('div');
             slotEl.className = 'chord-video-slot';
+            slotEl.dataset.slotIndex = String(idx);
 
-            let mediaEl = null;
-            let ctx = null;
+            const slot = {
+              el: slotEl,
+              clip,
+              video: null,
+              canvas: null,
+              ctx: null,
+              captionEl: null,
+              width: 0,
+              height: 0,
+            };
 
             if (clip.videoUrl) {
               const video = document.createElement('video');
               video.className = 'chord-video-media';
               video.src = clip.videoUrl;
+              video.preload = 'auto';
+              video.autoplay = true;
               video.muted = true;
+              video.defaultMuted = true;
               video.loop = true;
               video.playsInline = true;
-              video.autoplay = true;
-              video.preload = 'auto';
+              video.setAttribute('playsinline', '');
+              video.setAttribute('webkit-playsinline', '');
+              video.setAttribute('muted', '');
+              video.setAttribute('autoplay', '');
+              video.setAttribute('loop', '');
+
+              // Gracefully fall back to procedural canvas if a remote clip fails to load
+              video.addEventListener('error', () => {
+                if (slot.canvas) return;
+                video.remove();
+                slot.video = null;
+                this.attachFallbackCanvas(slot);
+                this.syncLayout(HarmonicCanvasModule.getStringPositions());
+                this.ensureFallbackLoop();
+              });
+
               slotEl.appendChild(video);
-              mediaEl = video;
+              slot.video = video;
+              video.play().catch(() => {});
             } else {
-              const canvas = document.createElement('canvas');
-              canvas.className = 'chord-video-media';
-              slotEl.appendChild(canvas);
-              mediaEl = canvas;
-              ctx = canvas.getContext('2d');
+              this.attachFallbackCanvas(slot);
             }
 
             const captionEl = document.createElement('span');
             captionEl.className = 'chord-video-caption font-mono';
-            captionEl.textContent = `${clip.project} · ${LocalizationModule.pick(clip.label)}`;
+            captionEl.textContent = LocalizationModule.pick(clip.label);
             slotEl.appendChild(captionEl);
+            slot.captionEl = captionEl;
 
             this.container.appendChild(slotEl);
-            this.slots.push({
-              el: slotEl,
-              clip,
-              mediaEl,
-              ctx,
-              captionEl,
-              width: 0,
-              height: 0,
-              idx,
-            });
+            this.slots.push(slot);
           });
 
-          this.syncLayout(HarmonicCanvasModule.strings);
-          if (!this.isRunning) {
+          this.syncLayout(HarmonicCanvasModule.getStringPositions());
+          this.ensureFallbackLoop();
+        },
+
+        attachFallbackCanvas(slot) {
+          const canvas = document.createElement('canvas');
+          canvas.className = 'chord-video-media';
+          slot.canvas = canvas;
+          slot.ctx = canvas.getContext('2d');
+          slot.el.insertBefore(canvas, slot.captionEl || null);
+        },
+
+        ensureFallbackLoop() {
+          if (!this.isRunning && this.slots.some((s) => s.canvas)) {
             this.isRunning = true;
-            this.animateFallbacks();
+            this.animateFallbackScenes();
           }
         },
 
         updateCaptions() {
           this.slots.forEach((slot) => {
             if (slot.captionEl) {
-              slot.captionEl.textContent = `${slot.clip.project} · ${LocalizationModule.pick(slot.clip.label)}`;
+              slot.captionEl.textContent = LocalizationModule.pick(slot.clip.label);
             }
           });
         },
 
-        syncLayout(strings) {
-          if (!strings || strings.length < 2 || !this.slots.length) return;
-          const height = HarmonicCanvasModule.height || window.innerHeight;
+        syncLayout(positions) {
+          if (!this.slots.length || !positions || positions.length < 2) return;
+          const heroHeight = HarmonicCanvasModule.height || window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-          this.slots.forEach((slot, i) => {
-            if (i >= strings.length - 1) return;
-            const leftX = strings[i].x;
-            const rightX = strings[i + 1].x;
-            const width = Math.max(24, rightX - leftX);
+          this.slots.forEach((slot, idx) => {
+            const x1 = positions[idx];
+            const x2 = positions[idx + 1];
+            if (x1 === undefined || x2 === undefined) return;
 
-            slot.el.style.left = `${leftX}px`;
-            slot.el.style.width = `${width}px`;
-            slot.width = width;
-            slot.height = height;
+            const slotWidth = Math.max(0, x2 - x1);
+            slot.el.style.left = `${x1}px`;
+            slot.el.style.width = `${slotWidth}px`;
+            slot.width = slotWidth;
+            slot.height = heroHeight;
 
-            if (slot.ctx && slot.mediaEl.tagName === 'CANVAS') {
-              slot.mediaEl.width = Math.max(1, Math.round(width * 0.5));
-              slot.mediaEl.height = Math.max(1, Math.round(height * 0.5));
+            if (slot.canvas && slot.ctx && slotWidth > 0 && heroHeight > 0) {
+              slot.canvas.width = Math.max(1, Math.floor(slotWidth * dpr));
+              slot.canvas.height = Math.max(1, Math.floor(heroHeight * dpr));
+              slot.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
           });
         },
 
         activateBeat(beatIndex) {
-          if (CONFIG.prefersReducedMotion || !this.slots.length) return;
-          const activeSlot = Math.min(this.slots.length - 1, Math.floor(beatIndex / 2));
+          if (!this.slots.length) return;
+          const activeSlot = Math.floor(beatIndex / 2);
           const prevSlot = activeSlot - 1;
 
           this.slots.forEach((slot, idx) => {
+            const isActive = idx === activeSlot;
             slot.el.classList.remove('is-glimpse');
-            slot.el.classList.toggle('is-active', idx === activeSlot);
+            slot.el.classList.toggle('is-active', isActive);
             slot.el.classList.toggle('is-trailing', idx === prevSlot);
+            if (isActive && slot.video && slot.video.paused) {
+              slot.video.play().catch(() => {});
+            }
           });
         },
 
@@ -1525,138 +1579,158 @@
         },
 
         pulseSlot(slotIdx) {
-          if (CONFIG.prefersReducedMotion || DecimaDecipherModule.isAnimating) return;
+          if (DecimaDecipherModule.isAnimating) return;
           if (slotIdx < 0 || slotIdx >= this.slots.length) return;
 
           const slot = this.slots[slotIdx];
+          if (slot.video && slot.video.paused) {
+            slot.video.play().catch(() => {});
+          }
           slot.el.classList.add('is-glimpse');
           clearTimeout(this.glimpseTimers[slotIdx]);
           this.glimpseTimers[slotIdx] = setTimeout(() => {
             slot.el.classList.remove('is-glimpse');
-          }, 750);
+          }, 900);
         },
 
-        drawFallbackScene(slot, t) {
-          const ctx = slot.ctx;
-          if (!ctx) return;
-          const w = slot.mediaEl.width;
-          const h = slot.mediaEl.height;
-          if (!w || !h) return;
-
-          ctx.clearRect(0, 0, w, h);
-
-          // Warm obsidian-gold gradient base
-          const bg = ctx.createLinearGradient(0, 0, 0, h);
-          bg.addColorStop(0, '#14110D');
-          bg.addColorStop(0.5, '#1D1710');
-          bg.addColorStop(1, '#0D0B09');
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, w, h);
-
-          const scene = slot.clip.fallbackScene;
-
-          if (scene === 'lightShaft') {
-            const sweepX = w * (0.5 + 0.25 * Math.sin(t * 0.9));
-            const shaft = ctx.createLinearGradient(sweepX - w * 0.35, 0, sweepX + w * 0.35, h);
-            shaft.addColorStop(0, 'rgba(200, 159, 94, 0)');
-            shaft.addColorStop(0.5, 'rgba(200, 159, 94, 0.38)');
-            shaft.addColorStop(1, 'rgba(240, 236, 228, 0.08)');
-            ctx.fillStyle = shaft;
-            ctx.beginPath();
-            ctx.moveTo(sweepX - w * 0.18, 0);
-            ctx.lineTo(sweepX + w * 0.18, 0);
-            ctx.lineTo(sweepX + w * 0.48, h);
-            ctx.lineTo(sweepX - w * 0.48, h);
-            ctx.closePath();
-            ctx.fill();
-          } else if (scene === 'monolith') {
-            const pulse = 0.5 + 0.5 * Math.sin(t * 1.4);
-            const glow = ctx.createRadialGradient(w * 0.5, h * 0.46, 4, w * 0.5, h * 0.46, w * 0.85);
-            glow.addColorStop(0, `rgba(200, 159, 94, ${0.34 + pulse * 0.16})`);
-            glow.addColorStop(1, 'rgba(11, 10, 9, 0)');
-            ctx.fillStyle = glow;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.fillStyle = 'rgba(11, 10, 9, 0.82)';
-            ctx.strokeStyle = 'rgba(200, 159, 94, 0.65)';
-            ctx.lineWidth = 1.2;
-            const mw = w * 0.28;
-            const mh = h * 0.46;
-            ctx.fillRect((w - mw) * 0.5, (h - mh) * 0.52, mw, mh);
-            ctx.strokeRect((w - mw) * 0.5, (h - mh) * 0.52, mw, mh);
-          } else if (scene === 'gridHorizon') {
-            const hy = h * 0.56;
-            const horizonGlow = ctx.createRadialGradient(w * 0.5, hy, 2, w * 0.5, hy, w * 0.8);
-            horizonGlow.addColorStop(0, 'rgba(240, 236, 228, 0.32)');
-            horizonGlow.addColorStop(0.45, 'rgba(200, 159, 94, 0.24)');
-            horizonGlow.addColorStop(1, 'rgba(11, 10, 9, 0)');
-            ctx.fillStyle = horizonGlow;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.strokeStyle = 'rgba(200, 159, 94, 0.36)';
-            ctx.lineWidth = 1;
-            const offset = (t * 26) % 24;
-            for (let y = hy + offset; y < h; y += 24) {
-              ctx.beginPath();
-              ctx.moveTo(0, y);
-              ctx.lineTo(w, y);
-              ctx.stroke();
-            }
-          } else if (scene === 'eclipse') {
-            const cx = w * 0.5;
-            const cy = h * 0.45 + Math.sin(t * 0.8) * 8;
-            const r = Math.min(w, h) * 0.3;
-
-            const halo = ctx.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.9);
-            halo.addColorStop(0, 'rgba(240, 236, 228, 0.46)');
-            halo.addColorStop(0.35, 'rgba(200, 159, 94, 0.32)');
-            halo.addColorStop(1, 'rgba(11, 10, 9, 0)');
-            ctx.fillStyle = halo;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.fillStyle = '#0D0B09';
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(200, 159, 94, 0.72)';
-            ctx.lineWidth = 1.4;
-            ctx.stroke();
-          } else {
-            // embers
-            for (let i = 0; i < 18; i++) {
-              const px = ((i * 53 + Math.sin(t * 0.9 + i) * 18) % w + w) % w;
-              const py = ((h - ((t * 32 + i * 37) % h)) + h) % h;
-              const alpha = 0.28 + 0.45 * Math.sin(t * 2 + i);
-              ctx.fillStyle = i % 3 === 0
-                ? `rgba(240, 236, 228, ${Math.max(0.15, alpha)})`
-                : `rgba(200, 159, 94, ${Math.max(0.18, alpha)})`;
-              ctx.beginPath();
-              ctx.arc(px, py, i % 3 === 0 ? 1.8 : 1.3, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        },
-
-        animateFallbacks() {
+        animateFallbackScenes() {
           this.animTime += 0.016;
           for (let i = 0; i < this.slots.length; i++) {
             const slot = this.slots[i];
-            if (slot.ctx) {
-              const isVisible =
-                slot.el.classList.contains('is-active') ||
-                slot.el.classList.contains('is-trailing') ||
-                slot.el.classList.contains('is-glimpse');
-              if (isVisible) {
-                this.drawFallbackScene(slot, this.animTime + i * 1.3);
-              }
+            if (!slot.canvas || !slot.ctx || slot.width <= 0 || slot.height <= 0) continue;
+            const isVisible =
+              slot.el.classList.contains('is-active') ||
+              slot.el.classList.contains('is-trailing') ||
+              slot.el.classList.contains('is-glimpse');
+            if (isVisible) {
+              this.drawFallbackScene(slot, this.animTime + i * 1.35);
             }
           }
-          requestAnimationFrame(() => this.animateFallbacks());
+          requestAnimationFrame(() => this.animateFallbackScenes());
+        },
+
+        drawFallbackScene(slot, t) {
+          const { ctx, width: w, height: h, clip } = slot;
+          ctx.clearRect(0, 0, w, h);
+
+          // Warm obsidian atmospheric base
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0, 'rgba(18, 15, 12, 0.95)');
+          bg.addColorStop(0.5, 'rgba(34, 27, 19, 0.92)');
+          bg.addColorStop(1, 'rgba(14, 12, 10, 0.98)');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const cy = h * 0.48;
+
+          switch (clip.fallbackScene) {
+            case 'lightShaft': {
+              const drift = Math.sin(t * 0.8) * (w * 0.16);
+              const grad = ctx.createLinearGradient(cx + drift - w * 0.4, 0, cx + drift + w * 0.4, h);
+              grad.addColorStop(0, 'rgba(200, 159, 94, 0.04)');
+              grad.addColorStop(0.5, 'rgba(200, 159, 94, 0.34)');
+              grad.addColorStop(1, 'rgba(240, 236, 228, 0.08)');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.moveTo(cx + drift - w * 0.18, 0);
+              ctx.lineTo(cx + drift + w * 0.22, 0);
+              ctx.lineTo(cx + drift + w * 0.48, h);
+              ctx.lineTo(cx + drift - w * 0.42, h);
+              ctx.closePath();
+              ctx.fill();
+              break;
+            }
+            case 'monolith': {
+              const pulse = 0.22 + Math.sin(t * 1.2) * 0.08;
+              const rad = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(w, h * 0.32));
+              rad.addColorStop(0, `rgba(200, 159, 94, ${pulse + 0.16})`);
+              rad.addColorStop(1, 'rgba(11, 10, 9, 0)');
+              ctx.fillStyle = rad;
+              ctx.fillRect(0, 0, w, h);
+
+              const mw = Math.max(14, w * 0.24);
+              const mh = h * 0.44;
+              ctx.fillStyle = 'rgba(11, 10, 9, 0.78)';
+              ctx.strokeStyle = 'rgba(200, 159, 94, 0.58)';
+              ctx.lineWidth = 1;
+              ctx.fillRect(cx - mw / 2, cy - mh / 2, mw, mh);
+              ctx.strokeRect(cx - mw / 2, cy - mh / 2, mw, mh);
+              break;
+            }
+            case 'gridHorizon': {
+              const horizonY = h * 0.54;
+              const glow = ctx.createRadialGradient(cx, horizonY, 2, cx, horizonY, w * 0.85);
+              glow.addColorStop(0, 'rgba(200, 159, 94, 0.42)');
+              glow.addColorStop(1, 'rgba(200, 159, 94, 0)');
+              ctx.fillStyle = glow;
+              ctx.fillRect(0, horizonY - h * 0.25, w, h * 0.5);
+
+              ctx.strokeStyle = 'rgba(200, 159, 94, 0.38)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(0, horizonY);
+              ctx.lineTo(w, horizonY);
+              ctx.stroke();
+
+              const offset = (t * 28) % 28;
+              ctx.strokeStyle = 'rgba(240, 236, 228, 0.18)';
+              for (let y = horizonY + offset; y < h; y += 28) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+              }
+              break;
+            }
+            case 'eclipse': {
+              const r = Math.min(w * 0.34, 64);
+              const corona = ctx.createRadialGradient(cx, cy, r * 0.7, cx, cy, r * 2.2);
+              corona.addColorStop(0, 'rgba(240, 236, 228, 0.42)');
+              corona.addColorStop(0.4, 'rgba(200, 159, 94, 0.36)');
+              corona.addColorStop(1, 'rgba(11, 10, 9, 0)');
+              ctx.fillStyle = corona;
+              ctx.beginPath();
+              ctx.arc(cx, cy, r * 2.2, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = '#0B0A09';
+              ctx.beginPath();
+              ctx.arc(cx + Math.sin(t * 0.9) * 3, cy, r * 0.82, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.strokeStyle = 'rgba(240, 236, 228, 0.55)';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.arc(cx, cy, r, 0, Math.PI * 2);
+              ctx.stroke();
+              break;
+            }
+            case 'embers':
+            default: {
+              const haze = ctx.createLinearGradient(0, h, 0, h * 0.25);
+              haze.addColorStop(0, 'rgba(200, 159, 94, 0.34)');
+              haze.addColorStop(1, 'rgba(200, 159, 94, 0)');
+              ctx.fillStyle = haze;
+              ctx.fillRect(0, h * 0.25, w, h * 0.75);
+
+              for (let p = 0; p < 14; p++) {
+                const px = ((Math.sin(p * 12.7 + t * 0.45) * 0.42 + 0.5) * w);
+                const py = h - (((t * (32 + (p % 5) * 9) + p * 73) % (h * 0.85)) + h * 0.08);
+                const size = 1.4 + (p % 3) * 0.9;
+                ctx.fillStyle = p % 2 === 0 ? 'rgba(240, 236, 228, 0.72)' : 'rgba(200, 159, 94, 0.85)';
+                ctx.beginPath();
+                ctx.arc(px, py, size, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              break;
+            }
+          }
         },
       };
 
       /* ----------------------------------------------------------------------
-         06. 6-STRING HARMONIC CANVAS MODULE
+         06. INTERACTIVE 6-STRING HARMONIC CANVAS MODULE
          ---------------------------------------------------------------------- */
       const HarmonicCanvasModule = {
         canvas: null,
@@ -1666,6 +1740,7 @@
         width: 0,
         height: 0,
         lastPointerX: null,
+        isLoopRunning: false,
 
         init() {
           this.canvas = document.getElementById('strings-canvas');
@@ -1675,40 +1750,48 @@
           this.ctx = this.canvas.getContext('2d');
           this.resize();
           this.bindEvents();
-          this.animate();
+          if (!this.isLoopRunning) {
+            this.isLoopRunning = true;
+            this.animate();
+          }
+        },
+
+        getStringPositions() {
+          const count = CONFIG.strings.count;
+          if (this.width <= 0 || count < 2) return [];
+          const margin = Math.max(16, this.width * 0.06);
+          const usable = Math.max(1, this.width - margin * 2);
+          const positions = [];
+          for (let i = 0; i < count; i++) {
+            positions.push(margin + (usable * i) / (count - 1));
+          }
+          return positions;
         },
 
         resize() {
-          if (!this.canvas || !this.heroEl || !this.ctx) return;
+          if (!this.canvas || !this.ctx || !this.heroEl) return;
           const rect = this.heroEl.getBoundingClientRect();
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
           this.width = Math.max(1, rect.width);
           this.height = Math.max(1, rect.height);
-          this.canvas.width = Math.round(this.width * dpr);
-          this.canvas.height = Math.round(this.height * dpr);
+          this.canvas.width = Math.floor(this.width * dpr);
+          this.canvas.height = Math.floor(this.height * dpr);
           this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          const count = CONFIG.strings.count;
-          const margin = Math.max(16, this.width * 0.06);
-          const span = Math.max(1, this.width - margin * 2);
-          const step = count > 1 ? span / (count - 1) : 0;
+          const positions = this.getStringPositions();
+          this.strings = positions.map((x, idx) => {
+            const prev = this.strings[idx];
+            return {
+              x,
+              amplitude: prev ? prev.amplitude : 0,
+              velocity: prev ? prev.velocity : 0,
+              glow: prev ? prev.glow : 0,
+              pluckY: prev ? prev.pluckY : this.height * 0.5,
+            };
+          });
 
-          if (this.strings.length !== count) {
-            this.strings = Array.from({ length: count }, (_, i) => ({
-              x: margin + step * i,
-              amplitude: 0,
-              velocity: 0,
-              glow: 0,
-              pluckY: this.height * 0.5,
-            }));
-          } else {
-            for (let i = 0; i < count; i++) {
-              this.strings[i].x = margin + step * i;
-            }
-          }
-
-          ChordVideoSweepModule.syncLayout(this.strings);
+          ChordVideoSweepModule.syncLayout(positions);
         },
 
         bindEvents() {
@@ -1744,24 +1827,21 @@
             { passive: true }
           );
 
-          this.heroEl.addEventListener(
-            'touchend',
-            () => {
-              this.lastPointerX = null;
-            },
-            { passive: true }
-          );
+          const resetTouch = () => {
+            this.lastPointerX = null;
+          };
+          this.heroEl.addEventListener('touchend', resetTouch, { passive: true });
+          this.heroEl.addEventListener('touchcancel', resetTouch, { passive: true });
         },
 
         handleTouchStart(clientX, clientY) {
-          if (CONFIG.prefersReducedMotion || !this.heroEl || !this.strings.length) return;
+          if (!this.heroEl || !this.strings.length) return;
           const rect = this.heroEl.getBoundingClientRect();
           const x = clientX - rect.left;
           const y = clientY - rect.top;
-          this.lastPointerX = x;
 
-          let nearestIdx = 0;
-          let minDist = Infinity;
+          let nearestIdx = -1;
+          let minDist = 48;
           for (let i = 0; i < this.strings.length; i++) {
             const dist = Math.abs(this.strings[i].x - x);
             if (dist < minDist) {
@@ -1770,34 +1850,35 @@
             }
           }
 
-          if (minDist < 48) {
-            this.pluck(nearestIdx, CONFIG.strings.pointerImpulse * 0.9, y);
-            const slotIdx = x >= this.strings[nearestIdx].x ? nearestIdx : nearestIdx - 1;
+          if (nearestIdx !== -1) {
+            const dir = x >= this.strings[nearestIdx].x ? 1 : -1;
+            this.pluck(nearestIdx, dir * CONFIG.strings.pointerImpulse, y);
+            const slotIdx = Math.min(ChordVideoSweepModule.slots.length - 1, Math.max(0, nearestIdx));
             ChordVideoSweepModule.pulseSlot(slotIdx);
           }
+
+          this.lastPointerX = x;
         },
 
         handlePointerMove(clientX, clientY) {
-          if (CONFIG.prefersReducedMotion || !this.heroEl || !this.strings.length) return;
+          if (!this.heroEl || !this.strings.length) return;
           const rect = this.heroEl.getBoundingClientRect();
           const x = clientX - rect.left;
           const y = clientY - rect.top;
 
           if (this.lastPointerX !== null) {
-            const dx = x - this.lastPointerX;
-            if (Math.abs(dx) > 0.5) {
-              for (let i = 0; i < this.strings.length; i++) {
-                const sx = this.strings[i].x;
-                const crossedRight = this.lastPointerX <= sx && x > sx;
-                const crossedLeft = this.lastPointerX >= sx && x < sx;
+            const minX = Math.min(this.lastPointerX, x);
+            const maxX = Math.max(this.lastPointerX, x);
+            const dir = x >= this.lastPointerX ? 1 : -1;
 
-                if (crossedRight || crossedLeft) {
-                  const dir = crossedRight ? 1 : -1;
-                  const impulse = Math.min(Math.abs(dx) * 0.35, CONFIG.strings.pointerImpulse) * dir;
-                  this.pluck(i, impulse, y);
-                  const slotIdx = crossedRight ? i : i - 1;
-                  ChordVideoSweepModule.pulseSlot(slotIdx);
-                }
+            for (let i = 0; i < this.strings.length; i++) {
+              const sx = this.strings[i].x;
+              if (sx >= minX && sx <= maxX) {
+                this.pluck(i, dir * CONFIG.strings.pointerImpulse, y);
+                const slotIdx = dir > 0 ? i : i - 1;
+                ChordVideoSweepModule.pulseSlot(
+                  Math.max(0, Math.min(ChordVideoSweepModule.slots.length - 1, slotIdx))
+                );
               }
             }
           }
@@ -1806,61 +1887,53 @@
         },
 
         pluck(index, impulse, yPos) {
-          if (index < 0 || index >= this.strings.length) return;
           const s = this.strings[index];
+          if (!s) return;
           s.velocity += impulse;
-          s.glow = 1.0;
-          if (typeof yPos === 'number' && !Number.isNaN(yPos)) {
-            s.pluckY = Math.max(this.height * 0.15, Math.min(this.height * 0.85, yPos));
-          }
+          s.glow = 1;
+          s.pluckY = typeof yPos === 'number' ? yPos : this.height * 0.5;
         },
 
         draw() {
-          if (!this.ctx || !this.width || !this.height) return;
-          this.ctx.clearRect(0, 0, this.width, this.height);
-
+          if (!this.ctx) return;
           const { stiffness, damping, baseAlpha } = CONFIG.strings;
+          this.ctx.clearRect(0, 0, this.width, this.height);
 
           for (let i = 0; i < this.strings.length; i++) {
             const s = this.strings[i];
 
-            if (!CONFIG.prefersReducedMotion) {
-              const force = -stiffness * s.amplitude;
-              s.velocity = (s.velocity + force) * damping;
-              s.amplitude += s.velocity;
+            const force = -stiffness * s.amplitude;
+            s.velocity = (s.velocity + force) * damping;
+            s.amplitude += s.velocity;
 
-              if (Math.abs(s.amplitude) < 0.02 && Math.abs(s.velocity) < 0.02) {
-                s.amplitude = 0;
-                s.velocity = 0;
-              }
-              s.glow *= 0.945;
-              if (s.glow < 0.005) s.glow = 0;
+            if (Math.abs(s.amplitude) < 0.02 && Math.abs(s.velocity) < 0.02) {
+              s.amplitude = 0;
+              s.velocity = 0;
             }
+            s.glow *= 0.945;
+            if (s.glow < 0.005) s.glow = 0;
 
             const alpha = baseAlpha + s.glow * 0.42;
-            this.ctx.strokeStyle =
-              s.glow > 0.04
-                ? `rgba(200, 159, 94, ${alpha.toFixed(3)})`
-                : `rgba(240, 236, 228, ${baseAlpha})`;
-            this.ctx.lineWidth = s.glow > 0.05 ? 1.15 : 0.85;
-
             this.ctx.beginPath();
             this.ctx.moveTo(s.x, 0);
-            this.ctx.quadraticCurveTo(s.x + s.amplitude * 2.2, s.pluckY, s.x, this.height);
+            this.ctx.quadraticCurveTo(s.x + s.amplitude, s.pluckY, s.x, this.height);
+            this.ctx.strokeStyle =
+              s.glow > 0.02
+                ? `rgba(200, 159, 94, ${alpha.toFixed(3)})`
+                : `rgba(240, 236, 228, ${alpha.toFixed(3)})`;
+            this.ctx.lineWidth = 1 + s.glow * 0.65;
             this.ctx.stroke();
           }
         },
 
         animate() {
           this.draw();
-          if (!CONFIG.prefersReducedMotion) {
-            requestAnimationFrame(() => this.animate());
-          }
+          requestAnimationFrame(() => this.animate());
         },
       };
 
       /* ----------------------------------------------------------------------
-         07. DÉCIMA 10-BEAT DECIPHERING TITLE MODULE
+         07. DÉCIMA SEQUENCE DECIPHERING TITLE MODULE (10-Beat Cadence)
          ---------------------------------------------------------------------- */
       const DecimaDecipherModule = {
         line1El: null,
@@ -1868,27 +1941,23 @@
         triggerEl: null,
         cadenceLetters: [],
         chars: [],
+        timers: [],
+        cycleInterval: null,
         isAnimating: false,
-        cycleTimer: null,
-        beatTimers: [],
 
         prepare() {
           this.line1El = document.getElementById('decipher-line-1');
           this.line2El = document.getElementById('decipher-line-2');
           this.triggerEl = document.getElementById('decipher-replay-trigger');
-          this.cadenceLetters = Array.from(document.querySelectorAll('#cadence-bar .cadence-letter'));
+          this.cadenceLetters = Array.from(document.querySelectorAll('.cadence-letter'));
           if (!this.line1El || !this.line2El) return;
 
           this.chars = [];
-          this.buildLine(this.line1El, CONFIG.decima.line1);
-          this.buildLine(this.line2El, CONFIG.decima.line2);
-          this.measureCharWidths();
+          const line1Beats = [0, 0, 1, 2, 3, 4];
+          const line2Beats = [5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9];
 
-          if (this.shouldAutoPlay()) {
-            this.setPreDecipherState();
-          } else {
-            this.setSettledState();
-          }
+          this.buildLineSpans(this.line1El, CONFIG.decima.line1, line1Beats);
+          this.buildLineSpans(this.line2El, CONFIG.decima.line2, line2Beats);
 
           if (this.triggerEl) {
             this.triggerEl.addEventListener('click', () => this.play(false));
@@ -1899,37 +1968,34 @@
               }
             });
           }
+
+          this.measureCharWidths();
+          if (this.shouldAutoPlay()) {
+            this.setPreDecipherState();
+          } else {
+            this.setSettledState();
+          }
         },
 
-        buildLine(container, text) {
-          container.innerHTML = '';
-          Array.from(text).forEach((ch) => {
+        buildLineSpans(containerEl, text, beatMap) {
+          containerEl.innerHTML = '';
+          Array.from(text).forEach((char, idx) => {
             const span = document.createElement('span');
             span.className = 'decipher-char is-resolved';
-            span.textContent = ch;
-            container.appendChild(span);
+            span.textContent = char;
+            containerEl.appendChild(span);
+
+            const beat = beatMap[idx] !== undefined ? beatMap[idx] : 9;
             this.chars.push({
               el: span,
-              target: ch,
+              target: char,
+              beat,
               resolved: true,
-              resolveBeat: 0,
             });
           });
         },
 
-        measureCharWidths() {
-          this.chars.forEach((item) => {
-            item.el.style.width = '';
-            item.el.textContent = item.target;
-          });
-          this.chars.forEach((item) => {
-            const w = item.el.getBoundingClientRect().width;
-            if (w > 0) item.el.style.width = `${w.toFixed(2)}px`;
-          });
-        },
-
         shouldAutoPlay() {
-          if (CONFIG.prefersReducedMotion) return false;
           try {
             return !sessionStorage.getItem(CONFIG.decima.sessionKey);
           } catch (err) {
@@ -1937,20 +2003,33 @@
           }
         },
 
+        measureCharWidths() {
+          this.chars.forEach((item) => {
+            const prevText = item.el.textContent;
+            item.el.style.width = '';
+            item.el.textContent = item.target;
+            const rect = item.el.getBoundingClientRect();
+            if (rect.width > 0) {
+              item.el.style.width = `${rect.width}px`;
+            }
+            item.el.textContent = prevText;
+          });
+        },
+
         setPreDecipherState() {
           const scheme = CONFIG.decima.scheme;
           this.chars.forEach((item, idx) => {
             item.resolved = false;
-            item.el.textContent = scheme[idx % scheme.length];
+            item.el.textContent = scheme[(item.beat + idx) % scheme.length];
             item.el.classList.remove('is-resolved');
             item.el.classList.add('is-cycling');
           });
-          this.cadenceLetters.forEach((el) => el.classList.remove('is-active', 'is-past'));
+          this.cadenceLetters.forEach((el) => {
+            el.classList.remove('is-active', 'is-past');
+          });
         },
 
         setSettledState() {
-          this.clearTimers();
-          this.isAnimating = false;
           this.chars.forEach((item) => {
             item.resolved = true;
             item.el.textContent = item.target;
@@ -1958,27 +2037,21 @@
             item.el.classList.add('is-resolved');
           });
           this.cadenceLetters.forEach((el) => {
-            el.classList.remove('is-active');
-            el.classList.add('is-past');
+            el.classList.remove('is-active', 'is-past');
           });
           ChordVideoSweepModule.clearSweep();
         },
 
         clearTimers() {
-          if (this.cycleTimer) {
-            clearInterval(this.cycleTimer);
-            this.cycleTimer = null;
+          this.timers.forEach((id) => clearTimeout(id));
+          this.timers = [];
+          if (this.cycleInterval) {
+            clearInterval(this.cycleInterval);
+            this.cycleInterval = null;
           }
-          this.beatTimers.forEach((id) => clearTimeout(id));
-          this.beatTimers = [];
         },
 
         play(isAuto) {
-          if (CONFIG.prefersReducedMotion) {
-            this.setSettledState();
-            return;
-          }
-
           this.clearTimers();
           this.isAnimating = true;
           this.measureCharWidths();
@@ -1987,72 +2060,77 @@
             try {
               sessionStorage.setItem(CONFIG.decima.sessionKey, '1');
             } catch (err) {
-              // Ignore storage restrictions
+              // Ignore storage access restrictions
             }
           }
 
           const { scheme, beatDurationMs, cycleIntervalMs, settleDelayMs } = CONFIG.decima;
-          const totalChars = this.chars.length;
-
-          this.chars.forEach((item, idx) => {
-            item.resolved = false;
-            item.resolveBeat = Math.min(9, Math.floor((idx / totalChars) * 10));
-            item.el.textContent = scheme[idx % scheme.length];
-            item.el.classList.remove('is-resolved');
-            item.el.classList.add('is-cycling');
-          });
-
           let cycleTick = 0;
-          this.cycleTimer = setInterval(() => {
-            cycleTick++;
-            this.chars.forEach((item, idx) => {
+
+          // Immediately place all characters into their antique-gold décima glyphs so Beat 0 (DÉ) visibly cycles
+          this.setPreDecipherState();
+
+          this.cycleInterval = setInterval(() => {
+            cycleTick += 1;
+            for (let i = 0; i < this.chars.length; i++) {
+              const item = this.chars[i];
               if (!item.resolved) {
-                item.el.textContent = scheme[(cycleTick + idx) % scheme.length];
+                item.el.textContent = scheme[(cycleTick + i) % scheme.length];
               }
-            });
+            }
           }, cycleIntervalMs);
 
           const lockOffsetMs = Math.round(beatDurationMs * 0.85);
+          const totalBeats = scheme.length;
 
-          for (let beat = 0; beat < scheme.length; beat++) {
+          for (let beat = 0; beat < totalBeats; beat++) {
             const beatStartMs = beat * beatDurationMs;
 
-            const timerId = setTimeout(() => {
-              // Update cadence bar
-              this.cadenceLetters.forEach((el, i) => {
-                el.classList.toggle('is-active', i === beat);
-                el.classList.toggle('is-past', i < beat);
+            // Beat start: highlight cadence letter, sweep video corridor, pluck chord
+            const beatTimer = setTimeout(() => {
+              this.cadenceLetters.forEach((el, idx) => {
+                el.classList.toggle('is-active', idx === beat);
+                el.classList.toggle('is-past', idx < beat);
               });
 
-              // Pluck framing chords across the 6 strings (0..5) and sweep the 5 video corridors
-              const chordIdx = Math.min(CONFIG.strings.count - 1, Math.floor((beat / 9) * (CONFIG.strings.count - 1)));
-              HarmonicCanvasModule.pluck(
-                chordIdx,
-                (beat % 2 === 0 ? 1 : -1) * CONFIG.strings.beatImpulse,
-                HarmonicCanvasModule.height * (0.35 + (beat % 3) * 0.15)
-              );
               ChordVideoSweepModule.activateBeat(beat);
-            }, beatStartMs);
 
-            // Lock in characters near the end of their assigned beat so even Beat 0 ("DÉ") cycles visibly
-            const lockTimerId = setTimeout(() => {
-              this.chars.forEach((item) => {
-                if (!item.resolved && item.resolveBeat <= beat) {
+              const stringIdx = Math.min(
+                CONFIG.strings.count - 1,
+                Math.floor((beat * CONFIG.strings.count) / totalBeats)
+              );
+              const dir = beat % 2 === 0 ? 1 : -1;
+              HarmonicCanvasModule.pluck(stringIdx, dir * CONFIG.strings.beatImpulse);
+            }, beatStartMs);
+            this.timers.push(beatTimer);
+
+            // Beat lock-in: resolve characters assigned to this beat after visible cycling
+            const lockTimer = setTimeout(() => {
+              for (let i = 0; i < this.chars.length; i++) {
+                const item = this.chars[i];
+                if (item.beat === beat) {
                   item.resolved = true;
                   item.el.textContent = item.target;
                   item.el.classList.remove('is-cycling');
                   item.el.classList.add('is-resolved');
                 }
-              });
+              }
             }, beatStartMs + lockOffsetMs);
-
-            this.beatTimers.push(timerId, lockTimerId);
+            this.timers.push(lockTimer);
           }
 
+          // Staggered sweep exit: fade out the 4th video first while the 5th transitions to trailing
+          const trailOutTimer = setTimeout(() => {
+            ChordVideoSweepModule.activateBeat(totalBeats);
+          }, totalBeats * beatDurationMs);
+          this.timers.push(trailOutTimer);
+
           const finishTimer = setTimeout(() => {
+            this.clearTimers();
+            this.isAnimating = false;
             this.setSettledState();
-          }, scheme.length * beatDurationMs + settleDelayMs);
-          this.beatTimers.push(finishTimer);
+          }, totalBeats * beatDurationMs + settleDelayMs);
+          this.timers.push(finishTimer);
         },
       };
 
@@ -2072,7 +2150,12 @@
             EmailCopyModule.init();
             DecimaDecipherModule.prepare();
 
-            window.addEventListener('resize', () => {
+            // Initialize hero canvas & video sweep immediately (don't block on window.load in Firefox)
+            HarmonicCanvasModule.init();
+            ChordVideoSweepModule.init();
+            this.startAfterFonts();
+
+            const handleLayoutSync = () => {
               HarmonicCanvasModule.resize();
               clearTimeout(this.resizeTimeout);
               this.resizeTimeout = setTimeout(() => {
@@ -2080,18 +2163,15 @@
                   DecimaDecipherModule.measureCharWidths();
                 }
               }, 150);
-            });
-
-            const onWindowReady = () => {
-              HarmonicCanvasModule.init();
-              ChordVideoSweepModule.init();
-              this.startAfterFonts();
             };
 
-            if (document.readyState === 'complete') {
-              onWindowReady();
-            } else {
-              window.addEventListener('load', onWindowReady);
+            window.addEventListener('resize', handleLayoutSync);
+            window.addEventListener('load', handleLayoutSync);
+
+            const heroEl = document.getElementById('hero');
+            if (heroEl && 'ResizeObserver' in window) {
+              const ro = new ResizeObserver(() => HarmonicCanvasModule.resize());
+              ro.observe(heroEl);
             }
           } catch (err) {
             console.error('Décima Interactive initialization error:', err);
@@ -2103,6 +2183,7 @@
           const launch = () => {
             if (launched) return;
             launched = true;
+            HarmonicCanvasModule.resize();
             DecimaDecipherModule.measureCharWidths();
             if (DecimaDecipherModule.shouldAutoPlay()) {
               DecimaDecipherModule.setPreDecipherState();
