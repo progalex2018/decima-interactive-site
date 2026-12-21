@@ -1,0 +1,250 @@
+/* ------------------------------------------------------------------------
+       01. DESIGN TOKENS — DARK MONOCHROME & ANTIQUE GOLD
+       ------------------------------------------------------------------------ */
+    :root {
+      --bg-obsidian: #090909;
+      --bg-surface: #111111;
+      --bg-inset: rgba(9, 9, 9, 0.65);
+      --bg-header: rgba(9, 9, 9, 0.85);
+      --text-primary: #F2F2F2;
+      --text-secondary: #8A8A8A;
+      --accent-gold: #C8A25A;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-gold: rgba(200, 162, 90, 0.34);
+      --card-bg: linear-gradient(180deg, rgba(20, 20, 20, 0.92) 0%, rgba(12, 12, 12, 0.96) 100%);
+      --card-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+      --card-shadow-hover: 0 24px 48px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(200, 162, 90, 0.08);
+      --pill-bg: rgba(12, 12, 12, 0.78);
+      --pill-hover-bg: rgba(200, 162, 90, 0.06);
+      --modal-backdrop: rgba(9, 9, 9, 0.92);
+      --accent-tint: rgba(200, 162, 90, 0.1);
+      --accent-tint-hover: rgba(200, 162, 90, 0.2);
+      --cadence-muted: rgba(138, 138, 138, 0.36);
+      --cadence-past: rgba(200, 162, 90, 0.58);
+      --hero-vignette: radial-gradient(circle at center, rgba(9, 9, 9, 0.16) 18%, rgba(9, 9, 9, 0.68) 92%);
+      --hero-title-shadow: 0 4px 28px rgba(9, 9, 9, 0.92);
+      --caption-color: rgba(242, 242, 242, 0.82);
+      --caption-shadow: 0 2px 12px rgba(9, 9, 9, 0.92);
+    }
+
+    /* ------------------------------------------------------------------------
+       02. BASE & SURFACE TEXTURE
+       ------------------------------------------------------------------------ */
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: rgba(200, 162, 90, 0.16);
+    }
+
+    a, button, [role="button"] {
+      touch-action: manipulation;
+    }
+
+    ::selection {
+      background-color: rgba(200, 162, 90, 0.25);
+      color: var(--text-primary);
+    }
+
+    /* ------------------------------------------------------------------------
+       03. INTERACTIVE LINKS, CHIPS & ELEVATED CARDS
+       ------------------------------------------------------------------------ */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent-gold);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-underline:hover::after,
+    .link-underline:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .modern-card {
+      background: var(--card-bg);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.35s ease,
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .project-channel-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--hairline);
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Apply lift-on-hover only on pointer devices so touch taps don't stick */
+    @media (hover: hover) {
+      .modern-card-interactive:hover {
+        border-color: var(--hairline-gold);
+        transform: translateY(-2px);
+        box-shadow: var(--card-shadow-hover);
+      }
+      .project-channel-pill:hover,
+      .project-channel-pill:focus-visible {
+        border-color: var(--hairline-gold);
+        background: var(--pill-hover-bg);
+        color: var(--accent-gold);
+        transform: translateY(-1px);
+      }
+    }
+
+    .modern-card-interactive:active,
+    .project-channel-pill:active {
+      border-color: var(--hairline-gold);
+      color: var(--accent-gold);
+    }
+
+    /* ------------------------------------------------------------------------
+       04. HERO DECIPHERING, CADENCE BAR, CHORD VIDEO SWEEP & VIEWPORT MOTION
+       ------------------------------------------------------------------------ */
+    .hero-vignette {
+      background: var(--hero-vignette);
+    }
+    .hero-title-shadow {
+      filter: drop-shadow(var(--hero-title-shadow));
+    }
+
+    .decipher-char {
+      display: inline-block;
+      text-align: center;
+      transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  text-shadow 0.45s ease,
+                  opacity 0.35s ease;
+    }
+    .decipher-char.is-cycling {
+      color: var(--accent-gold);
+      opacity: 0.78;
+    }
+    .decipher-char.is-resolved {
+      color: var(--text-primary);
+      opacity: 1;
+    }
+
+    .cadence-letter {
+      color: var(--cadence-muted);
+      transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: inline-block;
+    }
+    .cadence-letter.is-active {
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+    .cadence-letter.is-past {
+      color: var(--cadence-past);
+    }
+
+    .replay-trigger {
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .replay-trigger:hover .replay-hint,
+      .replay-trigger:focus-visible .replay-hint {
+        opacity: 0.75;
+      }
+    }
+    @media (hover: none) {
+      .replay-hint {
+        opacity: 0.55;
+      }
+    }
+
+    /* Chord-to-Chord Project Video Sweep Layer (Tuned for Dark Hero) */
+    .chord-video-slot {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: grayscale(0.45) brightness(0.98) contrast(1.06);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 14%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.92) 86%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 14%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.92) 86%, transparent 100%);
+      will-change: opacity;
+    }
+    .chord-video-slot.is-active {
+      opacity: 0.85;
+      filter: grayscale(0.35) brightness(1.16) contrast(1.08);
+    }
+    .chord-video-slot.is-trailing {
+      opacity: 0.36;
+      filter: grayscale(0.55) brightness(1.02);
+    }
+    .chord-video-slot.is-glimpse {
+      opacity: 0.62;
+      filter: grayscale(0.4) brightness(1.12);
+    }
+
+    .chord-video-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .chord-video-caption {
+      position: absolute;
+      bottom: 14%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--caption-color);
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow: var(--caption-shadow);
+    }
+
+    /* Subtle Game Viewport Zoom on Hover */
+    .game-banner-trigger .banner-thumb {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) {
+      .game-banner-trigger:hover .banner-thumb {
+        transform: scale(1.03);
+      }
+    }
+
+    /* Scroll-Triggered Editorial Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ------------------------------------------------------------------------
+       05. REDUCED MOTION OVERRIDES
+       ------------------------------------------------------------------------ */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .modern-card,
+      .game-banner-trigger .banner-thumb {
+        transition: none;
+      }
+    }
